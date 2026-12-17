@@ -7,10 +7,12 @@ authors:
   - family-names: Chen
     given-names: Yanxi
 type: software
-version: 1.0.0
-abstract: For each N at least three the largest infimum of a normalized planar cosine sum is minus
-  the square root of three divided by two. A hexagonal wave realizes the value. The sharp second-moment
-  factor for nonnegative shifts is 5/3.
+version: 1.1.0
+abstract: A normalized finite sum of cosines on the plane with distinct unoriented unit frequencies
+  takes a value at most minus the square root of three divided by two. For each N at least three
+  the hexagonal triple realizes the sharp bound. Every optimizer attains its minimum. Nonnegative
+  shifts satisfy a sharp second-moment bound with factor 5/3 and a one-sided Fourier bound of 1/5
+  at unit mean square.
 keywords:
   - monochromatic waves
   - trigonometric sums
@@ -24,8 +26,6 @@ preferred-citation:
     - family-names: Chen
       given-names: Yanxi
   year: 2026
-  notes: Manuscript, 16 December 2026, version 1.0.0. All rights reserved.
-  url: https://github.com/yxchen-leo/planar-cosine-sums/blob/v1.0.0/output/pdf/PlanarCosineSums.pdf
+  notes: Manuscript, 16 December 2026, revision 1.1.0. All rights reserved.
 license: Apache-2.0
 repository-code: https://github.com/yxchen-leo/planar-cosine-sums
-date-released: '2026-12-16'

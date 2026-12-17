@@ -38,8 +38,8 @@ Thanks to strickvl for the statement, the through-five result and the lattice ob
 to brennanmceachran for the moment strategy in note 2499054 and to SirMacke for earlier cases.
 The finite averaging here also relates to the independent work of alan008 on the first step.
 
-Normalize the sum by multiplying by 2/sqrt(3). A hypothetical lower bound above -1
-forces a large cubic and fourth moment contribution. But the contribution of every
+Normalize by multiplying by 2/sqrt(3). Pointwise strict inequality above -1
+forces a large cubic and fourth moment contribution. The contribution of every
 six-direction orbit is small relative to its mass. Both estimates are uniform in the
 number of frequencies. All numerical comparisons below use exact rational arithmetic.
 -/

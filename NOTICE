@@ -1,5 +1,5 @@
 The optimal infimum of a planar cosine sum
-Software and manuscript, version 1.0.0
+Software and manuscript, revision 1.1.0
 
 Copyright 2026 Chen Yanxi for the new material.
 The Lean development, computation programs, verification and build scripts,
@@ -23,7 +23,10 @@ averaging work of alan008.
 The public precursor is at
 https://github.com/yxchen-leo/open-math-agents/tree/344f1035f5f452ac63df7271c663255e13bd86f4/research/mo-209236
 
-Changes in this edition include splitting the proof into modules, porting to
+Changes in the first edition include splitting the proof into modules, porting to
 Lean 4.35.0, adding independent paper statements and providing verification
-tools. The original contributors retain credit for their respective work.
+tools. Revision 1.1.0 strengthens the upper bound to comparison at an
+actual point and adds attainment, Fourier and auxiliary results, adapting
+the earlier proof and its subsequent supplement. The original contributors
+retain credit for their respective work.
 OpenAI Codex (GPT-6) was used extensively. See docs/contributions.md.

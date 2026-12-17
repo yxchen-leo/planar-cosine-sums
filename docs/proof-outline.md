@@ -2,21 +2,15 @@
 
 [Read the manuscript](../output/pdf/PlanarCosineSums.pdf) · [Original question](https://mathoverflow.net/questions/209236) · [Declaration index](theorem-map.md)
 
-Among sums of $N\ge3$ cosines on the plane with distinct unit directions modulo sign and real coefficients whose squares sum to one,
-
-$$
-\max_{a,\theta,\phi}\inf_{z\in\mathbb R^2}\sum_i a_i\cos(u_i\cdot z+\phi_i)=-\frac{\sqrt{3}}2.
-$$
-
-A hexagonal triple with equal coefficients attains the value. Further directions may have coefficient zero. A nonnegative shift satisfies the sharp second-moment bound with factor $5/3$.
+For each admissible $U$, find an actual point $z$ with $U(z)\le-\sqrt{3}/2$. A hexagonal triple attains this level as its minimum, so a wave with optimal infimum must attain it too. This conclusion is stronger than finding a sequence of points whose values approach the threshold.
 
 ## Argument
 
-1. If the desired bound fails, scale and shift the sum to obtain a positive wave. A gradient inequality and averages of products force a lower bound on a combination of moments.
-
-2. Group directions by their angles modulo π/3. Periods of a single class isolate that class and give two-point tests for the remaining terms. Separate estimates for small and large classes contradict the moment bound.
-
-3. The hexagonal sum is a squared modulus plus a constant. A different three-term example uses an irrational direction and has no minimum. Integrating the characters over squares yields the sharp factor 5/3.
+1. If no such point exists, the normalized wave $f=2U/\sqrt3$ satisfies $f(z)>-1$ for every $z$. Its translates can still have a limit taking the value $-1$. At scale $0\le \rho<1$, all limiting waves are bounded below by $-\rho$. The first-contact argument therefore applies. [Passing to the endpoint](../lean/PlanarCosineSums/Gradient.lean) gives weak gradient and height bounds for $f$.
+2. The positive polynomial gap is uniform on the closed range of the estimate. It forces the moment combination in Section 2 above $0.797$. The [finite averages](../lean/PlanarCosineSums/FiniteMeans.lean) preserve pointwise strict positivity even when the infimum gap vanishes.
+3. Group directions by angle modulo $\pi/3$. A period lattice fixes the chosen class and separates exterior frequencies. When the class has all the mass, its wave is periodic and attains a minimum. Otherwise the exterior mass gives a strict gap in (3.1). The two-point test (4.1) excludes, in particular, the pair of equally weighted balanced classes.
+4. The class bounds force the same moment combination below $0.795$. This contradiction gives an [actual point](../lean/PlanarCosineSums/Hexagon.lean) for each competitor. The [attainment argument](../lean/PlanarCosineSums/Attainment.lean) compares it with the hexagonal minimum at each prescribed size.
+5. At that point a nonnegative shift $W=b+rU$ with $r\ge0$ satisfies $b\ge r\sqrt3/2$. The mean-square identity gives the factor $5/3$. At unit mean square the sum of one squared modulus per conjugate pair is $r^2/4\le1/5$. The normalized shifted hexagon gives equality.
 
 ## Source sections
 
@@ -33,6 +27,6 @@ A hexagonal triple with equal coefficients attains the value. Further directions
 
 The rational computation verifies the scalar comparisons, including Bernstein coefficients on 64 subintervals and a short lattice-vector enumeration. Lean proves the inequalities without consuming this Python output.
 
-We use the infimum because even finite sums can fail to attain it. The maximizing triple does attain it. Signed amplitudes and phases in [0, π) allow arbitrary phases. Extra coefficients may be zero. Uniqueness of the extremizer is outside the claim.
+Remark 1.2 exhibits a nonoptimal sum without a minimum. Every maximizing sum has a minimum. Signed amplitudes and phases in [0, π) allow arbitrary phases. Extra coefficients may be zero. Uniqueness of the extremizer is outside the claim.
 
 The [replication programs](../computations/README.md) document their inputs and methods. See [reproduction](reproducibility.md) for the checks on the Lean development and manuscript.

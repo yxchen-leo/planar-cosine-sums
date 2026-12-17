@@ -50,5 +50,47 @@ theorem no_minimum :
     sInf (Set.range (wave a θ φ)) = -√3 ∧ ¬∃ x, ∀ y, wave a θ φ x ≤ wave a θ φ y := by
   sorry
 
+/-! ## Endpoints, actual comparison points and the single-circle corollary -/
+
+theorem pointwise {N : ℕ} (a θ φ : Fin N → ℝ) (hi : Function.Injective θ)
+    (ht : ∀ i, θ i ∈ Set.Ico 0 π) (ha : ∑ i, a i ^ 2 = 1) :
+    ∃ z : ℝ × ℝ, wave a θ φ z ≤ -√3/2 := by
+  sorry
+
+theorem attainment {N : ℕ} (a θ φ : Fin N → ℝ) (hi : Function.Injective θ)
+    (ht : ∀ i, θ i ∈ Set.Ico 0 π) (ha : ∑ i, a i ^ 2 = 1)
+    (he : sInf (Set.range (wave a θ φ)) = -√3/2) :
+    IsLeast (Set.range (wave a θ φ)) (-√3/2) := by
+  sorry
+
+theorem comparison (N : ℕ) (hN : 3 ≤ N) :
+    (∃ a θ φ : Fin N → ℝ, Function.Injective θ ∧
+      (∀ i, θ i ∈ Set.Ico 0 π ∧ φ i ∈ Set.Ico 0 π) ∧
+      (∑ i, a i^2) = 1 ∧ wave a θ φ = hex) ∧
+    IsLeast (Set.range hex) (-√3/2) ∧
+    ∀ a θ φ : Fin N → ℝ, Function.Injective θ →
+      (∀ i, θ i ∈ Set.Ico 0 π ∧ φ i ∈ Set.Ico 0 π) →
+      (∑ i, a i^2) = 1 → ∃ z, ∀ w, wave a θ φ z ≤ hex w := by
+  sorry
+
+theorem max_of_minima (N : ℕ) (hN : 3 ≤ N) :
+    IsGreatest {b : ℝ | ∃ a θ φ : Fin N → ℝ, Function.Injective θ ∧
+      (∀ i, θ i ∈ Set.Ico 0 π ∧ φ i ∈ Set.Ico 0 π) ∧
+      (∑ i, a i^2) = 1 ∧ IsLeast (Set.range (wave a θ φ)) b} (-√3/2) := by
+  sorry
+
+theorem max_guarantee (N : ℕ) (hN : 3 ≤ N) :
+    IsGreatest {b : ℝ | ∃ a θ φ : Fin N → ℝ, Function.Injective θ ∧
+      (∀ i, θ i ∈ Set.Ico 0 π ∧ φ i ∈ Set.Ico 0 π) ∧
+      (∑ i, a i^2) = 1 ∧ ∀ z, b ≤ wave a θ φ z} (-√3/2) := by
+  sorry
+
+theorem fourier_share (N : ℕ) (hN : 3 ≤ N) :
+    IsGreatest {t : ℝ | ∃ (a θ φ : Fin N → ℝ) (b r : ℝ), Function.Injective θ ∧
+      (∀ i, θ i ∈ Set.Ico 0 π ∧ φ i ∈ Set.Ico 0 π) ∧ (∑ i, a i^2) = 1 ∧
+      0 ≤ r ∧ b^2 + r^2/2 = 1 ∧ (∀ z, 0 ≤ b + r * wave a θ φ z) ∧
+      (∑ i, ‖(↑(r * a i / 2) : ℂ) * Complex.exp (↑(φ i) * Complex.I)‖^2) = t} (1/5) := by
+  sorry
+
 end PlanarCosineSumsClaim
 end

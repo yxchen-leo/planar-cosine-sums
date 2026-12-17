@@ -2,9 +2,11 @@
 version: v0.4
 project:
   name: The optimal infimum of a planar cosine sum
-  description: For each N at least three the largest infimum of a normalized planar cosine sum is
-    minus the square root of three divided by two. A hexagonal wave realizes the value. The sharp
-    second-moment factor for nonnegative shifts is 5/3.
+  description: A normalized finite sum of cosines on the plane with distinct unoriented unit frequencies
+    takes a value at most minus the square root of three divided by two. For each N at least three
+    the hexagonal triple realizes the sharp bound. Every optimizer attains its minimum. Nonnegative
+    shifts satisfy a sharp second-moment bound with factor 5/3 and a one-sided Fourier bound of
+    1/5 at unit mean square.
   authors:
     - Chen Yanxi
   license: Apache-2.0
@@ -17,9 +19,9 @@ sources:
     id: output/pdf/PlanarCosineSums.pdf
     type: paper
     relationship: formalizes
-    location: Theorem 1.1, Remark 1.2 and Corollary 1.3
-    note: Companion manuscript, version 1.0.0, outside the software license. The alignment records
-      the limits of the formalization.
+    location: Theorem 1.1, Remark 1.2 and Corollaries 1.3 and 1.4
+    note: Companion manuscript, revision 1.1.0, outside the software license. See the alignment
+      below for the scope of the formalization.
   - title: Why hexagons? The maximal minimum of a sum of cosines on the plane with frequencies on
       the unit circle
     authors:
@@ -27,9 +29,9 @@ sources:
     id: https://mathoverflow.net/questions/209236
     type: web discussion
     relationship: adapts
-    note: The hexagonal example and several small or special cases predate the general proof. Earlier
-      moment and lattice observations are credited below. We make no assertion that all extremizers
-      are hexagonal.
+    note: The question asks for one maximizer. The pointwise comparison applies even to competitors
+      without a minimum. Earlier examples, special cases and methods are credited in the manuscript
+      and docs/contributions.md.
 related_formalizations:
   - id: https://github.com/lefttosolve2/open-math-agents/pull/125423
     relationship: adapts
@@ -39,11 +41,15 @@ related_formalizations:
     note: Finite averaging for an independent-frequency subproblem by alan008.
   - id: https://github.com/lefttosolve2/open-math-agents/pull/292928
     relationship: builds-on
-    note: Original single-file proof submission.
+    note: Original infimum bound and hexagonal minimum. The comparison at an actual point and attainment
+      for all optimizers are proved in this revision.
   - id: https://github.com/yxchen-leo/open-math-agents/tree/344f1035f5f452ac63df7271c663255e13bd86f4/research/mo-209236
     relationship: builds-on
     note: Earlier independent Lean sources for the same problem. This edition reorganizes the proof,
       updates the toolchain and adds comparisons with the paper. See docs/contributions.md.
+  - id: https://github.com/yxchen-leo/planar-cosine-sums/tree/b40a3270e5faf67ef2abd43aa6b40c6863cfd89b
+    relationship: builds-on
+    note: First repository edition. All four original interface statements are retained.
 classification:
   arxiv:
     - math.CA
@@ -63,9 +69,8 @@ automation:
   notes: OpenAI Codex (GPT-6) was used extensively in the research, proof development, formalization,
     computation, verification and writing. See docs/contributions.md for attribution.
 status:
-  scope: Theorem 1.1, Remark 1.2 and Corollary 1.3. This includes realization for every N at least
-    three, a nonattained infimum and convergence of spatial averages over expanding squares. The
-    4 placeholders in the independent challenge are outside the solution import graph.
+  scope: Theorem 1.1, Remark 1.2 and Corollaries 1.3 and 1.4. The ten placeholders in the independent
+    challenge are outside the solution import graph.
   sorry_count: 0
   sorry_in_definitions: 0
   axioms:
@@ -101,10 +106,53 @@ status:
         - propext
         - Classical.choice
         - Quot.sound
+    - declaration: PlanarCosineSumsClaim.pointwise
+      file: lean/Solution.lean
+      sorry_count: 0
+      axioms:
+        - propext
+        - Classical.choice
+        - Quot.sound
+    - declaration: PlanarCosineSumsClaim.attainment
+      file: lean/Solution.lean
+      sorry_count: 0
+      axioms:
+        - propext
+        - Classical.choice
+        - Quot.sound
+    - declaration: PlanarCosineSumsClaim.comparison
+      file: lean/Solution.lean
+      sorry_count: 0
+      axioms:
+        - propext
+        - Classical.choice
+        - Quot.sound
+    - declaration: PlanarCosineSumsClaim.max_of_minima
+      file: lean/Solution.lean
+      sorry_count: 0
+      axioms:
+        - propext
+        - Classical.choice
+        - Quot.sound
+    - declaration: PlanarCosineSumsClaim.max_guarantee
+      file: lean/Solution.lean
+      sorry_count: 0
+      axioms:
+        - propext
+        - Classical.choice
+        - Quot.sound
+    - declaration: PlanarCosineSumsClaim.fourier_share
+      file: lean/Solution.lean
+      sorry_count: 0
+      axioms:
+        - propext
+        - Classical.choice
+        - Quot.sound
 fidelity:
-  divergences: We use the infimum because even finite sums can fail to attain it. The maximizing
-    triple does attain it. Signed amplitudes and phases in [0, π) allow arbitrary phases. Extra
-    coefficients may be zero. Uniqueness of the extremizer is outside the claim.
+  divergences: A general competitor can lack a minimum. The pointwise statement requires an actual
+    comparison point and imposes no attainment hypothesis. A separate declaration maximizes only
+    over attained minima. The infimum and guaranteed lower bound formulations have the same maximum.
+    Extra coefficients may be zero. No claim of uniqueness is made.
 review:
   status: agent-reviewed
   notes: Codex checked the formal declarations and correspondence to the manuscript. No independent
@@ -130,11 +178,35 @@ alignment:
       lean: PlanarCosineSumsClaim.no_minimum
       module: lean/Solution.lean
       status: proved
-    - source: Theorem 1.1, original benchmark comparison
+    - source: Theorem 1.1, actual point at or below the sharp level
+      lean: PlanarCosineSumsClaim.pointwise
+      module: lean/Solution.lean
+      status: proved
+    - source: Theorem 1.1, every wave with optimal infimum attains it
+      lean: PlanarCosineSumsClaim.attainment
+      module: lean/Solution.lean
+      status: proved
+    - source: Theorem 1.1, admissible hexagon and comparison against every hexagon value
+      lean: PlanarCosineSumsClaim.comparison
+      module: lean/Solution.lean
+      status: proved
+    - source: Theorem 1.1, maximum over attained minima
+      lean: PlanarCosineSumsClaim.max_of_minima
+      module: lean/Solution.lean
+      status: proved
+    - source: Section 1, largest pointwise guaranteed lower bound
+      lean: PlanarCosineSumsClaim.max_guarantee
+      module: lean/Solution.lean
+      status: proved
+    - source: Corollary 1.4, sharp one-sided Fourier bound at unit mean square
+      lean: PlanarCosineSumsClaim.fourier_share
+      module: lean/Solution.lean
+      status: proved
+    - source: Theorem 1.1, original benchmark with infima
       lean: OMA.S_mo_209236.main
       module: lean/PlanarCosineSums/Hexagon.lean
       status: proved
-    - source: Section 2, upper and gradient estimates
+    - source: Section 2, gradient estimate with a uniform margin
       lean: HexWave.gradient
       module: lean/PlanarCosineSums/Gradient.lean
       status: proved
@@ -166,11 +238,11 @@ alignment:
       lean: HexWave.all_score
       module: lean/PlanarCosineSums/SharpBound.lean
       status: proved
-    - source: Section 6, normalized wave bound
+    - source: Section 6, normalized lower bounds cannot exceed minus one
       lean: HexWave.wave_bound
       module: lean/PlanarCosineSums/SharpBound.lean
       status: proved
-    - source: Theorem 1.1, general upper bound
+    - source: Theorem 1.1, upper bound for every infimum
       lean: HexWave.bottom_bound
       module: lean/PlanarCosineSums/Hexagon.lean
       status: proved
@@ -182,7 +254,7 @@ alignment:
       lean: HexWave.hex_best
       module: lean/PlanarCosineSums/Hexagon.lean
       status: proved
-    - source: Theorem 1.1, realization for every allowed N
+    - source: Theorem 1.1, maximum of the infima at fixed N
       lean: HexWave.Example.optimum
       module: lean/PlanarCosineSums/Optimum.lean
       status: proved
@@ -216,6 +288,78 @@ alignment:
       status: proved
     - source: Corollary 1.3, realization of equality
       lean: SquareWave.equality
+      module: lean/PlanarCosineSums/SecondMoment.lean
+      status: proved
+    - source: Section 2, endpoint gradient estimate by scaling
+      lean: HexWave.gradient_weak
+      module: lean/PlanarCosineSums/Gradient.lean
+      status: proved
+    - source: Section 6, a point at level at most minus one for the normalized wave
+      lean: HexWave.wave_point
+      module: lean/PlanarCosineSums/SharpBound.lean
+      status: proved
+    - source: Theorem 1.1, comparison at an actual point
+      lean: HexWave.exists_point
+      module: lean/PlanarCosineSums/Hexagon.lean
+      status: proved
+    - source: Theorem 1.1, attainment from an optimal pointwise lower bound
+      lean: HexWave.optimizer_attains
+      module: lean/PlanarCosineSums/Hexagon.lean
+      status: proved
+    - source: Theorem 1.1, attainment from the optimal infimum
+      lean: HexWave.inf_eq_implies_minimum
+      module: lean/PlanarCosineSums/Hexagon.lean
+      status: proved
+    - source: Theorem 1.1, realization by padding with zero coefficients
+      lean: HexWave.Example.realization
+      module: lean/PlanarCosineSums/Optimum.lean
+      status: proved
+    - source: Theorem 1.1, comparison without an infimum operator
+      lean: HexWave.original_comparison
+      module: lean/PlanarCosineSums/Attainment.lean
+      status: proved
+    - source: Theorem 1.1, best attained minimum
+      lean: HexWave.max_of_minima
+      module: lean/PlanarCosineSums/Attainment.lean
+      status: proved
+    - source: Section 1, optimal guaranteed level
+      lean: HexWave.max_guarantee
+      module: lean/PlanarCosineSums/Attainment.lean
+      status: proved
+    - source: Section 1, comparison with any positive tolerance
+      lean: HexWave.near_upper_bound
+      module: lean/PlanarCosineSums/Attainment.lean
+      status: proved
+    - source: Section 4, obstruction for two balanced classes of equal mass
+      lean: HexWave.two_class_test
+      module: lean/PlanarCosineSums/Attainment.lean
+      status: proved
+    - source: Section 1, value of the hexagonal wave at the origin
+      lean: HexWave.hex_origin
+      module: lean/PlanarCosineSums/Attainment.lean
+      status: proved
+    - source: Section 1, lack of sign symmetry of the range
+      lean: HexWave.hex_not_sign_symmetric
+      module: lean/PlanarCosineSums/Attainment.lean
+      status: proved
+    - source: Section 1, two explicit periods of the hexagonal wave
+      lean: HexWave.hex_periods
+      module: lean/PlanarCosineSums/Attainment.lean
+      status: proved
+    - source: Corollary 1.4, squared amplitudes of one representative per pair
+      lean: HexWave.SingleRing.exact_share
+      module: lean/PlanarCosineSums/FourierShare.lean
+      status: proved
+    - source: Corollary 1.4, upper bound under the mean-square normalization
+      lean: HexWave.SingleRing.share_bound
+      module: lean/PlanarCosineSums/FourierShare.lean
+      status: proved
+    - source: Corollary 1.4, maximum and equality at each prescribed size
+      lean: HexWave.SingleRing.optimal_share
+      module: lean/PlanarCosineSums/FourierShare.lean
+      status: proved
+    - source: Corollary 1.3, recovering the infimum bound from the shifted inequality
+      lean: SquareWave.recover
       module: lean/PlanarCosineSums/SecondMoment.lean
       status: proved
     - source: Section 7, independent arithmetic

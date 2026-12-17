@@ -4,15 +4,17 @@ Lean 4.35.0 is fixed by [lean-toolchain](lean-toolchain). [lakefile.toml](lakefi
 
 ## Entry points
 
-- [Challenge.lean](Challenge.lean) imports Mathlib only and states 4 questions. Each deliberate `sorry` marks one proof obligation.
-- [Solution.lean](Solution.lean) imports [PlanarCosineSums.lean](PlanarCosineSums.lean) and proves the same 4 statements using the development. It never imports the challenge.
-- [comparator.json](comparator.json) names the 4 statements. It leaves no definition open for replacement. [audit.json](audit.json) adds 22 theorems and lists all 17 modules in build order.
+- [Challenge.lean](Challenge.lean) imports Mathlib only and states 10 questions. Each deliberate `sorry` marks one proof obligation.
+- [Solution.lean](Solution.lean) imports [PlanarCosineSums.lean](PlanarCosineSums.lean) and proves the same 10 statements using the development. It never imports the challenge.
+- [comparator.json](comparator.json) names the 10 statements. It leaves no definition open for replacement. [audit.json](audit.json) adds 40 theorems and lists all 19 modules in build order.
 
 The question and answer intentionally have matching names in separate environments. Import `PlanarCosineSums` to use the library or `Solution` to use the paper-facing declarations. Importing both question and answer in one environment would duplicate the declarations.
 
+The first four targets are unchanged from version 1.0.0. The six new targets distinguish a pointwise witness, attainment at an optimal infimum, direct comparison with the hexagon, optimization of actual minima and guaranteed lower bounds, and the single-circle Fourier corollary. See the [theorem map](../docs/theorem-map.md).
+
 ## Check locally
 
-Run `lake exe cache get` and `lake build` here. The question module produces 4 expected placeholder warnings. From the repository root run `python scripts/check_lean.py` to reconstruct the modules in fresh storage, compare the theorem statements and replay the exported dependencies. See the [reproduction guide](../docs/reproducibility.md) for the trust assumptions and the optional Linux command.
+Run `lake exe cache get` and `lake build` here. The question module produces 10 expected placeholder warnings. From the repository root run `python scripts/check_lean.py` to reconstruct the modules in fresh storage, compare the theorem statements and replay the exported dependencies. See the [reproduction guide](../docs/reproducibility.md) for the trust assumptions and the optional Linux command.
 
 ## Module order
 
@@ -32,6 +34,8 @@ Run `lake exe cache get` and `lake build` here. The question module produces 4 e
 | [PlanarCosineSums.NoMinimum](PlanarCosineSums/NoMinimum.lean) | `PlanarCosineSums.Hexagon` |
 | [PlanarCosineSums.RectMean](PlanarCosineSums/RectMean.lean) | `Mathlib` |
 | [PlanarCosineSums.SecondMoment](PlanarCosineSums/SecondMoment.lean) | `PlanarCosineSums.Optimum`, `PlanarCosineSums.RectMean` |
-| [PlanarCosineSums](PlanarCosineSums.lean) | `PlanarCosineSums.SecondMoment`, `PlanarCosineSums.NoMinimum` |
+| [PlanarCosineSums.Attainment](PlanarCosineSums/Attainment.lean) | `PlanarCosineSums.Optimum` |
+| [PlanarCosineSums.FourierShare](PlanarCosineSums/FourierShare.lean) | `PlanarCosineSums.SecondMoment` |
+| [PlanarCosineSums](PlanarCosineSums.lean) | `PlanarCosineSums.Attainment`, `PlanarCosineSums.FourierShare`, `PlanarCosineSums.NoMinimum` |
 | [Solution](Solution.lean) | `PlanarCosineSums` |
 | [Challenge](Challenge.lean) | `Mathlib` |

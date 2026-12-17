@@ -1,27 +1,39 @@
 \section{The extremal value}\label{s:result}
 
-Daniel Soudry~\cite{problem} proposed that the hexagonal arrangement maximizes the minimum of a normalized sum of cosines with prescribed frequency length. A finite sum of this kind need not achieve its infimum. We work with the infimum throughout, and obtain the same answer if the competition is restricted to waves that have a minimum.
+Soudry~\cite{problem} asked whether three equally weighted directions in a hexagonal arrangement maximize the minimum of a normalized sum of plane waves. A competitor may have no minimum, as Remark~\ref{r:inf} shows. We give a comparison at an actual point of the plane that applies to every competitor.
 
 \begin{theorem}\label{t:opt}
-Fix $N\ge 3$. For real coefficients $a_i$ with $\sum_{i=1}^N a_i^2=1$, take distinct $\theta_i\in[0,\pi)$ and arbitrary $\phi_i\in[0,\pi)$. Write $u_i=(\cos\theta_i,\sin\theta_i)$ and
+Fix $N\ge3$. Let $\mathcal U_N$ consist of the functions
 \[
- U(z)=\sum_{i=1}^N a_i\cos(u_i\cdot z+\phi_i),\qquad z\in\R^2.
+ U(z)=\sum_{i=1}^N a_i\cos(u_i\cdot z+\phi_i),\qquad
+ u_i=(\cos\theta_i,\sin\theta_i),\quad z\in\R^2,
 \]
-Then
+where the $\theta_i\in[0,\pi)$ are distinct, $\phi_i\in[0,\pi)$ and $a_i\in\R$ satisfy $\sum_i a_i^2=1$. Let $U_*$ have directions $0,\pi/3,2\pi/3$, coefficients $1/\sq$ and zero phases, with any remaining coefficients zero on distinct unused directions. Then
+\begin{equation}\label{eq:point}
+ \boxed{\displaystyle \forall U\in\mathcal U_N\quad \exists z\in\R^2\quad
+ U(z)\le\min_{w\in\R^2}U_*(w)=-\frac{\sq}{2}.}
+\end{equation}
+Consequently
 \[
- \boxed{\displaystyle\max_{a,\theta,\phi}\ \inf_{z\in\R^2} U(z)=-\frac{\sq}{2}.}
+ \max_{U\in\mathcal U_N}\inf_z U(z)
+ =\max_{\substack{U\in\mathcal U_N\\ \min U\ \mathrm{exists}}}\min_z U(z)
+ =-\frac{\sq}{2}.
 \]
-The maximum is attained by the three directions $0,\pi/3,2\pi/3$ with coefficients $1/\sqrt3$ and zero phases, with all other coefficients zero.
+Every wave maximizing the infimum attains its minimum.
 \end{theorem}
 
-Signed coefficients allow arbitrary real phases after reduction modulo $\pi$. Zero coefficients are permitted in the question. We make no assertion of uniqueness.
+Signed coefficients allow arbitrary real phases after reduction modulo $\pi$. The question permits zero coefficients and asks for a maximizer. We do not address uniqueness.
 
-\begin{proof}[The lower bound on the maximum]
-Take $\theta_1=0$, $\theta_2=\pi/3$, $\theta_3=2\pi/3$, all phases zero, and $a_1=a_2=a_3=1/\sq$. Give any remaining terms distinct unused directions and zero coefficients. Write $B=u_2\cdot z$ and $C=u_3\cdot z$. Since $u_1=u_2-u_3$,
+The minimum for the fixed triple is classical. The triangular-lattice symbol in \cite[\S5.4]{avila} is $2\sq\,U_*$ at equal hopping strengths. The square identity below is the $A_2$ case of \cite[proof of Theorem~5.3]{dutour}. The issue in \eqref{eq:point} is that all directions, phases and weights of the competing wave can vary.
+
+\begin{proof}[The hexagon and the consequences of \eqref{eq:point}]
+Put $B=u_2\cdot z$ and $C=u_3\cdot z$ for the indicated triple. Since $u_1=u_2-u_3$,
 \[
- 2\big(\cos(B-C)+\cos B+\cos C\big)=\abs{1+e^{iB}+e^{iC}}^2-3.
+ 2\sq\, U_*(z)=2\big(\cos(B-C)+\cos B+\cos C\big)=\abs{1+e^{iB}+e^{iC}}^2-3.
 \]
-The two linear forms are independent. Choosing $B=2\pi/3$ and $C=-2\pi/3$ makes the square vanish.
+The forms $B,C$ are independent. Taking $B=2\pi/3$ and $C=-2\pi/3$ makes the square vanish. The hexagon has two independent periods $(\pm 2\pi,2\pi/\sq)$. Its range is not symmetric about zero, since $U_*(0)=\sq$.
+
+Write $m_*=-\sq/2$. By \eqref{eq:point}, any $U$ has $\inf U\le U(z)\le m_*$ for some $z$. If $\inf U=m_*$, both inequalities are equalities. Since $U_*$ attains $m_*$, this proves both maximum formulas. Equivalently, $m_*$ is the greatest $b$ for which some $U\in\mathcal U_N$ satisfies $U\ge b$ everywhere. Sections~\ref{s:grad}--\ref{s:moment} prove the remaining pointwise inequality.
 \end{proof}
 
 \begin{remark}\label{r:inf}
@@ -36,9 +48,21 @@ Let $U$ be as above and let $W=b+rU$ be nonnegative with $r\ge0$. Denote by $\E$
 Equality is possible with $r>0$.
 \end{corollary}
 \begin{proof}
-The mean identities follow by expanding in exponentials, as in Section~\ref{s:grad}. Theorem~\ref{t:opt} implies $b\ge r\sqrt3/2$, with equality for the displayed example and its least nonnegative shift. Conversely, apply the moment inequality to $r=1$, $b=-\inf U$ to recover the upper bound, since $b\ge0$ by the mean identity.
+The mean identities follow by expanding in exponentials, as in Section~\ref{s:grad}. Evaluating $W$ at the point in \eqref{eq:point} gives $b\ge r\sq/2$. Taking $U=U_*$ and $b=r\sq/2$ gives equality. Conversely, the moment inequality at $r=1$, $b=-\inf U$ recovers $\inf U\le-\sq/2$ since $b\ge0$ by the mean identity. This converse alone gives no point of attainment.
 \end{proof}
 
+\begin{corollary}\label{c:share}
+Suppose in addition that $\E W^2=1$. Summing one squared Fourier amplitude from each conjugate pair on the unit circle gives the sharp bound
+\[
+ \sum_{i=1}^N \left|\frac{ra_i}{2}e^{i\phi_i}\right|^2\le\frac15.
+\]
+\end{corollary}
+\begin{proof}
+Distinct unoriented directions give distinct conjugate pairs. The sum is $r^2/4=(1-b^2)/2$, and Corollary~\ref{c:moment} gives $b^2\ge3/5$. Equality holds for $U_*$ with $(b,r)=(\sqrt{3/5},2/\sqrt5)$.
+\end{proof}
+
+This gives an exact single-circle bound for the value $0.2$ observed numerically for three base modes in \cite[2D Solutions]{dordek}. The constant contributes to the normalization but is excluded from the sum. The bound concerns a single frequency circle and does not cover additional harmonics.
+
 \subsection*{Outline}
-Adding directions changes the possible phase relations. We group frequencies by angles modulo $\pi/3$. If the claimed bound failed, a differential inequality would force a combination of moments above $0.797$. A pair of spatial tests limits the contribution from each group, giving an upper bound of $0.795$. All terminating decimals are exact rationals.
+Adding directions changes the possible phase relations. We group frequencies by angles modulo $\pi/3$. If the pointwise bound failed, a differential inequality would force a combination of moments above $0.797$. A pair of spatial tests limits the contribution from each group, giving an upper bound of $0.795$. All terminating decimals are exact rationals.
 The choice of a single frequency class is important. Its period lattice keeps the whole class fixed and separates all exterior signed frequencies. This makes a two-point correlation computable even if the full sum is not periodic.

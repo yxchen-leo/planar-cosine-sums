@@ -86,9 +86,22 @@
       ]
     },
     {
+      "module": "PlanarCosineSums.Attainment",
+      "imports": [
+        "PlanarCosineSums.Optimum"
+      ]
+    },
+    {
+      "module": "PlanarCosineSums.FourierShare",
+      "imports": [
+        "PlanarCosineSums.SecondMoment"
+      ]
+    },
+    {
       "module": "PlanarCosineSums",
       "imports": [
-        "PlanarCosineSums.SecondMoment",
+        "PlanarCosineSums.Attainment",
+        "PlanarCosineSums.FourierShare",
         "PlanarCosineSums.NoMinimum"
       ]
     },
@@ -127,6 +140,24 @@
     "SquareWave.mean_square",
     "SquareWave.moments",
     "SquareWave.sharp_bound",
-    "SquareWave.equality"
+    "SquareWave.equality",
+    "HexWave.gradient_weak",
+    "HexWave.wave_point",
+    "HexWave.exists_point",
+    "HexWave.optimizer_attains",
+    "HexWave.inf_eq_implies_minimum",
+    "HexWave.Example.realization",
+    "HexWave.original_comparison",
+    "HexWave.max_of_minima",
+    "HexWave.max_guarantee",
+    "HexWave.near_upper_bound",
+    "HexWave.two_class_test",
+    "HexWave.hex_origin",
+    "HexWave.hex_not_sign_symmetric",
+    "HexWave.hex_periods",
+    "HexWave.SingleRing.exact_share",
+    "HexWave.SingleRing.share_bound",
+    "HexWave.SingleRing.optimal_share",
+    "SquareWave.recover"
   ]
 }

@@ -5,12 +5,12 @@ pdfsubject={Classical Analysis and ODEs},
 pdfkeywords={monochromatic waves, trigonometric sums, Helmholtz equation, hexagonal lattice}}
 \title[The optimal infimum of a planar cosine sum]{The optimal infimum of a planar cosine sum}
 \author{Chen Yanxi}
-\date{December 16, 2026\qquad\textcopyright\ 2026 Chen Yanxi. All rights reserved}
+\date{December 16, 2026\quad Revision 1.1.0\qquad\textcopyright\ 2026 Chen Yanxi. All rights reserved}
 \subjclass[2020]{Primary 42A05. Secondary 26D05, 35J05}
 \keywords{monochromatic waves, trigonometric sums, Helmholtz equation, hexagonal lattice}
 \begin{document}
 \begin{abstract}
-We consider a weighted sum of $N$ plane waves with unit frequencies, distinct unoriented directions and real coefficients of Euclidean norm one. For every $N\ge3$, the largest possible infimum of the sum on the plane is $-\sqrt3/2$. Three equal cosines in a hexagonal configuration attain the bound. An equivalent sharp inequality bounds the spatial second moment of a nonnegative constant plus a monochromatic wave by $5/3$ times the squared mean. The proof combines a gradient estimate for the Helmholtz equation with two-point averages along a lattice of periods. The extremal statement, the moment bound and an example with no attained minimum are formalized in Lean~4.
+Let $U$ be a sum of $N\ge3$ cosines on the plane with distinct unoriented unit frequencies, arbitrary phases and real coefficients of Euclidean norm one. We prove that some point $z$ satisfies $U(z)\le-\sqrt3/2$. Three equally weighted cosines in a hexagonal configuration have minimum $-\sqrt3/2$. Although a general sum can fail to have a minimum, every maximizer of the infimum attains it. The proof combines a gradient estimate for the Helmholtz equation with two-point averages on a period lattice. For nonnegative shifts we obtain a sharp second-moment factor of $5/3$ and a sharp one-sided Fourier bound of $1/5$ at unit mean square. We formalize these results in Lean~4.
 \end{abstract}
 \maketitle
 

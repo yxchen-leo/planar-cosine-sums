@@ -1,4 +1,5 @@
 module
 
-public import PlanarCosineSums.SecondMoment
+public import PlanarCosineSums.Attainment
+public import PlanarCosineSums.FourierShare
 public import PlanarCosineSums.NoMinimum

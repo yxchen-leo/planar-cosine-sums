@@ -22,14 +22,22 @@ BUILD PlanarCosineSums.Optimum
 BUILD PlanarCosineSums.NoMinimum
 BUILD PlanarCosineSums.RectMean
 BUILD PlanarCosineSums.SecondMoment
+BUILD PlanarCosineSums.Attainment
+BUILD PlanarCosineSums.FourierShare
 BUILD PlanarCosineSums
 BUILD Solution
 BUILD Challenge
-Challenge contains 4 intentional placeholders outside the proof graph.
+Challenge contains 10 intentional placeholders outside the proof graph.
 AXIOMS PlanarCosineSumsClaim.optimum [Classical.choice, Quot.sound, propext]
 AXIOMS PlanarCosineSumsClaim.hexagon [Classical.choice, Quot.sound, propext]
 AXIOMS PlanarCosineSumsClaim.second_moment [Classical.choice, Quot.sound, propext]
 AXIOMS PlanarCosineSumsClaim.no_minimum [Classical.choice, Quot.sound, propext]
+AXIOMS PlanarCosineSumsClaim.pointwise [Classical.choice, Quot.sound, propext]
+AXIOMS PlanarCosineSumsClaim.attainment [Classical.choice, Quot.sound, propext]
+AXIOMS PlanarCosineSumsClaim.comparison [Classical.choice, Quot.sound, propext]
+AXIOMS PlanarCosineSumsClaim.max_of_minima [Classical.choice, Quot.sound, propext]
+AXIOMS PlanarCosineSumsClaim.max_guarantee [Classical.choice, Quot.sound, propext]
+AXIOMS PlanarCosineSumsClaim.fourier_share [Classical.choice, Quot.sound, propext]
 AXIOMS OMA.S_mo_209236.main [Classical.choice, Quot.sound, propext]
 AXIOMS HexWave.gradient [Classical.choice, Quot.sound, propext]
 AXIOMS HexWave.small_pair [Classical.choice, Quot.sound, propext]
@@ -52,9 +60,27 @@ AXIOMS SquareWave.mean_square [Classical.choice, Quot.sound, propext]
 AXIOMS SquareWave.moments [Classical.choice, Quot.sound, propext]
 AXIOMS SquareWave.sharp_bound [Classical.choice, Quot.sound, propext]
 AXIOMS SquareWave.equality [Classical.choice, Quot.sound, propext]
+AXIOMS HexWave.gradient_weak [Classical.choice, Quot.sound, propext]
+AXIOMS HexWave.wave_point [Classical.choice, Quot.sound, propext]
+AXIOMS HexWave.exists_point [Classical.choice, Quot.sound, propext]
+AXIOMS HexWave.optimizer_attains [Classical.choice, Quot.sound, propext]
+AXIOMS HexWave.inf_eq_implies_minimum [Classical.choice, Quot.sound, propext]
+AXIOMS HexWave.Example.realization [Classical.choice, Quot.sound, propext]
+AXIOMS HexWave.original_comparison [Classical.choice, Quot.sound, propext]
+AXIOMS HexWave.max_of_minima [Classical.choice, Quot.sound, propext]
+AXIOMS HexWave.max_guarantee [Classical.choice, Quot.sound, propext]
+AXIOMS HexWave.near_upper_bound [Classical.choice, Quot.sound, propext]
+AXIOMS HexWave.two_class_test [Classical.choice, Quot.sound, propext]
+AXIOMS HexWave.hex_origin [Classical.choice, Quot.sound, propext]
+AXIOMS HexWave.hex_not_sign_symmetric [Classical.choice, Quot.sound, propext]
+AXIOMS HexWave.hex_periods [Classical.choice, Quot.sound, propext]
+AXIOMS HexWave.SingleRing.exact_share [Classical.choice, Quot.sound, propext]
+AXIOMS HexWave.SingleRing.share_bound [Classical.choice, Quot.sound, propext]
+AXIOMS HexWave.SingleRing.optimal_share [Classical.choice, Quot.sound, propext]
+AXIOMS SquareWave.recover [Classical.choice, Quot.sound, propext]
 EXPORT Challenge with dependencies
 EXPORT Solution with dependencies
-Lake.Check matched 4 statements and checked 26 theorem dependencies.
+Lake.Check matched 10 statements and checked 50 theorem dependencies.
 REPLAY exported solution in an empty kernel environment
 Lean default kernel accepts the solution
-PASS 17 fresh builds, 26 axiom reports, 4 statement comparisons and kernel replay.
+PASS 19 fresh builds, 50 axiom reports, 10 statement comparisons and kernel replay.

@@ -268,7 +268,7 @@ lemma current_flux (s : Finset Plane) (c : Coefs) (d z : Plane) :
   ring
 
 lemma force_pos {s : Finset Plane} {c : Coefs} (h : Shell s) (hc : Herm s c)
-    {a : ℝ} (ha : -1 < a) (low : ∀ z, a ≤ val s c z) :
+    (low : ∀ z, -1 < val s c z) :
     ∃ S : Finset Plane, ∀ m : Mean ⊤, ExactOn m S →
       0 < (m.L (fun z => ↑(tgt (val s c z)))).re := by
   obtain ⟨S,hS⟩ := (flux_mean (current_harm h hc ex) ex).2
@@ -282,8 +282,8 @@ lemma force_pos {s : Finset Plane} {c : Coefs} (h : Shell s) (hc : Herm s c)
   have e : 0 < (m.L ((fun z => (↑(tgt (val s c z)) : ℂ)) - J)).re := by
     apply m.pos
     intro z _
-    obtain ⟨hu,he⟩ := gradient h.unit c a ha low z
-    have hl := ha.trans_le (low z)
+    obtain ⟨hu,he⟩ := gradient_weak h.unit c (fun y => (low y).le) z
+    have hl := low z
     have hg := gap_pos _ hl.le hu
     have hh := mul_le_mul_of_nonneg_right he (h_pos _ hl.le hu).le
     have ht := congrArg (fun r => hpInt (val s c z) * r) (val_lap h.unit c z)
@@ -586,9 +586,9 @@ def contribution (c : Coefs) (v : Plane) : ℝ :=
   3*‖c v‖^4 + 14/3*‖c v‖*‖c (rot v)‖*‖c (rot (rot v))‖
 
 lemma concentrated (h : Shell s) (hr : ∀ v ∈ s, rot v ∈ s) (hc : Herm s c)
-    (hm : mass s c = 2/3) {a : ℝ} (ha : -1 < a) (low : ∀ z, a ≤ val s c z) :
+    (hm : mass s c = 2/3) (low : ∀ z, -1 < val s c z) :
     797/1000 < ∑ v ∈ s, contribution c v := by
-  obtain ⟨S,hS⟩ := force_pos h hc ha low
+  obtain ⟨S,hS⟩ := force_pos h hc low
   obtain ⟨m,he⟩ := mean_exists ⊤ (S ∪ stages s)
   have e : ExactOn m (stages s) := fun _ hv => he _ (mem_union_right _ hv)
   have he' : 0 < m.av (fun z => tgt (val s c z)) :=

@@ -1,30 +1,30 @@
 # The optimal infimum of a planar cosine sum
 
-**Chen Yanxi** · Manuscript dated 16 December 2026 · 8 pages
+**Chen Yanxi** · Revision 1.1.0 · 16 December 2026 · 9 pages
 
 [Read the paper](output/pdf/PlanarCosineSums.pdf) · [TeX](paper/main.tex) · [Theorem map](docs/theorem-map.md) · [Lean proofs](lean/Solution.lean) · [Verification record](verification/README.md)
 
-Among sums of $N\ge3$ cosines on the plane with distinct unit directions modulo sign and real coefficients whose squares sum to one,
+Let $U(z)=\sum_i a_i\cos(u_i\cdot z+\phi_i)$ have $N\ge3$ distinct unoriented unit directions in the plane and real coefficients with $\sum_i a_i^2=1$. For every such $U$ there is a point $z$ with
 
 $$
-\max_{a,\theta,\phi}\inf_{z\in\mathbb R^2}\sum_i a_i\cos(u_i\cdot z+\phi_i)=-\frac{\sqrt{3}}2.
+U(z)\le \min_w U_*(w)=-\frac{\sqrt 3}{2},
 $$
 
-A hexagonal triple with equal coefficients attains the value. Further directions may have coefficient zero. A nonnegative shift satisfies the sharp second-moment bound with factor $5/3$.
+where $U_*$ is the equally weighted hexagonal triple with any remaining coefficients zero. Thus the largest infimum and the largest attained minimum are both $-\sqrt3/2$. **Every optimizer attains its minimum.** A different three-term sum has no minimum.
 
 [Original question, MO209236](https://mathoverflow.net/questions/209236) · [Proof outline](docs/proof-outline.md) · [History](HISTORY.md)
 
 ## Formal proof and scope
 
-Theorem 1.1, Remark 1.2 and Corollary 1.3. This includes realization for every N at least three, a nonattained infimum and convergence of spatial averages over expanding squares.
+- [Theorem 1.1](paper/sections/01-extremum.tex) gives an actual comparison point. The [direct statement](lean/Solution.lean#L68) realizes the hexagon at every prescribed size and compares each competitor at one point against every value of the hexagon. The [infimum result](lean/Solution.lean#L33) and the [attained-minimum result](lean/Solution.lean#L78) have separate declarations.
+- [Remark 1.2](lean/PlanarCosineSums/NoMinimum.lean) explains why attainment cannot be assumed. Signed coefficients allow arbitrary phases after reduction modulo $\pi$. The question asks for one maximizing configuration. We make no uniqueness claim.
+- [Corollary 1.3](lean/PlanarCosineSums/SecondMoment.lean) gives two spatial limits and the sharp second-moment factor $5/3$ for nonnegative shifts. [Corollary 1.4](lean/PlanarCosineSums/FourierShare.lean) gives the sharp bound $1/5$ for one squared Fourier amplitude per conjugate pair, summed on a single frequency circle at unit mean square.
 
-We use the infimum because even finite sums can fail to attain it. The maximizing triple does attain it. Signed amplitudes and phases in [0, π) allow arbitrary phases. Extra coefficients may be zero. Uniqueness of the extremizer is outside the claim.
-
-The [Lean guide](lean/README.md) explains the separation between the [independent statements](lean/Challenge.lean) and their solutions. The [machine-readable map](formalization.yaml) records 4 main targets and 22 additional audited declarations. The proof modules contain no placeholders.
+The [Lean guide](lean/README.md) explains the separation between [independently stated targets](lean/Challenge.lean) and their [solutions](lean/Solution.lean). The [machine-readable map](formalization.yaml) covers 10 comparison targets and 40 additional audited declarations. The proof modules contain no placeholders.
 
 The rational computation verifies the scalar comparisons, including Bernstein coefficients on 64 subintervals and a short lattice-vector enumeration. Lean proves the inequalities without consuming this Python output.
 
-The hexagonal example and several small or special cases predate the general proof. Earlier moment and lattice observations are credited below. We make no assertion that all extremizers are hexagonal.
+The [earlier submission](https://github.com/lefttosolve2/open-math-agents/pull/292928) established an infimum bound for general competitors. The present revision adds the pointwise comparison and attainment result. See [sources and contributions](docs/contributions.md) for earlier special cases, moment arguments and lattice observations.
 
 ## Reproduce the results
 

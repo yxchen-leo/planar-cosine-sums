@@ -117,7 +117,7 @@ lemma extreme {A B D a b d x t : ℝ} (hu : dot u u = 1) (F : Form u c A B D)
 
 lemma spread {A B D a b d x : ℝ} (h : Shell s) (hr : ∀ v ∈ s, rot v ∈ s)
     (hc : Herm s c) (hu : u ∈ s)
-    {r : ℝ} (h0 : -1 < r) (low : ∀ z, r ≤ val s c z)
+    (low : ∀ z, -1 < val s c z)
     (F : Form u c A B D) (ha : 3*‖c u‖ = x*a) (hb : 3*‖c (rot u)‖ = x*b)
     (hd : 3*‖c (rot (rot u))‖ = x*d)
     (hx : 0 ≤ x) (hb0 : 0 ≤ b) (hd0 : 0 ≤ d)
@@ -126,7 +126,7 @@ lemma spread {A B D a b d x : ℝ} (h : Shell s) (hr : ∀ v ∈ s, rot v ∈ s)
       x*(a*t + Real.sqrt (b^2+d^2-2*b*d*t)) < 3/2*(1-9/20*(1-x^2)) := by
   intro t ht ht'
   obtain ⟨z,hz⟩ := extreme (h.unit u hu) F ha hb hd hx hb0 hd0 ht ht'
-  linarith only [conditional_low h hr hc hu h0 low z,hz,hv]
+  linarith only [conditional_low h hr hc hu low z,hz,hv]
 
 end HexWave
 end
@@ -174,7 +174,7 @@ lemma align_vals (hu : dot u u = 1) (F : Form u c A B D)
   linear_combination (‖c u‖+‖c (rot u)‖+‖c (rot (rot u))‖)*(angle_sum d)
 
 lemma cor_bound (h : Shell s) (hr : ∀ v ∈ s, rot v ∈ s) (hc : Herm s c)
-    (hu : u ∈ s) {a : ℝ} (ha : -1 < a) (low : ∀ z, a ≤ val s c z)
+    (hu : u ∈ s) (low : ∀ z, -1 < val s c z)
     (F : Form u c A B D) (ht : 0 ≤ A+B+D) (ht' : A+B+D ≤ π)
     {x : ℝ} (hv : mass (s \ orbit u) c = 2/3*(1-x^2)) (hp : amp c u ≤ 1) :
     13/60*(1-x^2) ≤ (1-amp c u)*(1-193/200*amp c u) := by
@@ -183,9 +183,9 @@ lemma cor_bound (h : Shell s) (hr : ∀ v ∈ s, rot v ∈ s) (hc : Herm s c)
   apply angle_bnd hp (show 0 ≤ d from div_nonneg ht (by norm_num))
     (show d ≤ π/3 from div_le_div_of_nonneg_right ht' (by norm_num))
     (by nlinarith [sq_nonneg x])
-  have h1 := conditional_pair h hr hc hu ha low z (hop u)
-  have h2 := conditional_pair h hr hc hu ha low z (hop (rot u))
-  have h3 := conditional_pair h hr hc hu ha low z (hop (rot (rot u)))
+  have h1 := conditional_pair h hr hc hu low z (hop u)
+  have h2 := conditional_pair h hr hc hu low z (hop (rot u))
+  have h3 := conditional_pair h hr hc hu low z (hop (rot (rot u)))
   have h4 := corr_sum _ (shell_out h u) c (h.unit u hu)
   rw [he] at h1 h2 h3
   rw [hv] at h4

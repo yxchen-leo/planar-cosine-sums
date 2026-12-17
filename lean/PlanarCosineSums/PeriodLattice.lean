@@ -224,15 +224,15 @@ lemma av_shift_energy (h : Shell s) (ht : orbit u ⊆ s) (hc : Herm s c)
   ring
 
 lemma conditional_low (h : Shell s) (hr : ∀ v ∈ s, rot v ∈ s) (hc : Herm s c) (hu : u ∈ s)
-    {a : ℝ} (ha : -1 < a) (low : ∀ z, a ≤ val s c z)
+    (low : ∀ z, -1 < val s c z)
     (z : Plane) : 27/40*mass (s \ orbit u) c < 1+val (orbit u) c z := by
   obtain ⟨m,e⟩ := outside_sep h hu
   have ht := orbit_sub h hr hu
   have hb := m.av_mono (fun y => energy s c (z+y))
     (fun y => 9/4*(1+val s c (z+y))-11/20*(1+val s c (z+y))^2) (by
       intro y _
-      obtain ⟨hu',he⟩ := gradient h.unit c a ha low (z+y)
-      exact he.trans (major_bnd (ha.le.trans (low _)) hu'))
+      obtain ⟨hu',he⟩ := gradient_weak h.unit c (fun y => (low y).le) (z+y)
+      exact he.trans (major_bnd ((low _).le) hu'))
   rw [av_shift_energy h ht hc e,m.av_sub,m.av_scale,m.av_add,m.av_const,av_shift h ht hc e,
     m.av_scale,av_shift_sq h ht hc e] at hb
   have hv := m.av_pos (fun y => 1+val s c (z+y)) (by
@@ -261,7 +261,7 @@ lemma shift_prod {H : AddSubgroup Plane} {M : Mean H} (h : Shell s) (hc : Herm s
     neg_dot,Real.cos_neg]
 
 lemma conditional_pair (h : Shell s) (hr : ∀ v ∈ s, rot v ∈ s) (hc : Herm s c) (hu : u ∈ s)
-    {a : ℝ} (ha : -1 < a) (low : ∀ z, a ≤ val s c z) (z r : Plane) :
+    (low : ∀ z, -1 < val s c z) (z r : Plane) :
     -corr (s \ orbit u) c r ≤ (1+val (orbit u) c z)*(1+val (orbit u) c (z+r)) := by
   obtain ⟨m,e⟩ := outside_sep h hu
   have ht := orbit_sub h hr hu

@@ -1,5 +1,9 @@
 \section{A gradient estimate forces a moment inequality}\label{s:grad}
-For the upper bound in Theorem~\ref{t:opt} argue by contradiction. Suppose $f=2U/\sq$ satisfies $\inf f>-1$. For finite trigonometric sums let $\E$ denote the spatial mean over $[-L,L]^2$ as $L\to\infty$. Integrating any nonconstant character along a coordinate with nonzero frequency shows that its mean vanishes. Hence
+Suppose \eqref{eq:point} fails for $U$. Then
+\[
+ f=2U/\sq,\qquad f(z)>-1\quad\text{for every }z\in\R^2.
+\]
+We allow $\inf f=-1$. For finite trigonometric sums let $\E$ denote the spatial mean over $[-L,L]^2$ as $L\to\infty$. Integrating any nonconstant character along a coordinate with nonzero frequency shows that its mean vanishes. Hence
 \[
  \E f=0,\qquad \E f^2=2/3,\qquad \Delta f=-f.
 \]
@@ -15,7 +19,9 @@ For a polynomial we list its coefficients in ascending order. Set
 \]
 Section~\ref{s:arith} verifies positivity of $q,D,h,A-Gh+tH$ on $[-1,5/2]$ and an upper bound for $G$ there.
 
-\emph{First contact.} We claim $f<5/2$ and $\abs{\grad f}^2\le G(f)$. The closure of the phase tuples of all translates of $f$ is a compact translation-invariant subset of a finite torus. Every associated sum $v$ is bounded below by $\inf f$. For $0\le r\le1$ take the maximum of $\abs{\grad u}^2-G(u)$ at the origin over $u=rv$. This maximum depends continuously on $r$ and starts negative. If it reaches zero, take the first such $r$ and a maximizing $u$. By translation invariance the defect is nonpositive everywhere and zero at the origin. Until contact, no $rv$ can reach $5/2$ since $G(5/2)=0$. Thus $-1<u(0)\le5/2$.
+\emph{First contact below unit scale.} We claim $f\le5/2$ and $\abs{\grad f}^2\le G(f)$. The closure of the phase tuples of all translates of $f$ is a compact translation-invariant subset of a finite torus. Every associated sum $v$ satisfies $v\ge-1$ by passage to the limit. Fix $0<\rho<1$. For $0\le r\le\rho$ all $u=rv$ satisfy $u\ge-\rho>-1$.
+
+Maximize $\abs{\grad u}^2-G(u)$ at the origin over these $v$ for each $r$. The maximum depends continuously on $r$ and starts negative. If it reaches zero, take the first such $r$ and a maximizing $u$. Translation invariance makes the defect nonpositive everywhere and zero at the origin. Before contact no $rv$ can reach $5/2$, since $G(5/2)=0$. Thus $-1<u(0)\le5/2$.
 
 The function $u$ still satisfies $\Delta u=-u$. When $\grad u(0)\ne0$, stationarity gives the Hessian eigenvalue $G'(u)/2$ along $\grad u$. The other eigenvalue is $-u-G'(u)/2$. Differentiating $\Delta u=-u$ once gives $\Delta(\abs{\grad u}^2)=2\|\nabla^2u\|_F^2-2\abs{\grad u}^2$. Hence, at the maximum,
 \[
@@ -24,11 +30,13 @@ The function $u$ still satisfies $\Delta u=-u$. When $\grad u(0)\ne0$, stationar
 \]
 When $\grad u(0)=0$, positivity of $q$ gives $u(0)=5/2$. Along each unit Hessian eigenvector, the second derivative test gives $2\lambda^2-G'(5/2)\lambda\le0$. Each eigenvalue is at least $G'(5/2)/2$, so their sum is at least $G'(5/2)>-5/2$. This contradicts the trace identity. Both cases exclude contact.
 
+\emph{Passage to unit scale.} In particular $\rho f(z)<5/2$ and $\rho^2\abs{\grad f(z)}^2\le G(\rho f(z))$ for every $z$. Letting $\rho\uparrow1$ gives both claimed weak inequalities by continuity. This step avoids assuming a uniform gap above $-1$ for the original wave.
+
 \emph{Averaging.} The last polynomial in the table in Section~\ref{s:arith} gives
 \begin{equation}\label{eq:defect}
  \abs{\grad f}^2\le G(f)\le \tfrac94(1+f)-\tfrac{11}{20}(1+f)^2.
 \end{equation}
-The mean of the divergence of $H(f)\grad f$ is zero, since each derivative has zero constant coefficient. Thus $\E[h(f)\abs{\grad f}^2-fH(f)]=0$. The uniform positive gap $A-Gh+tH>0$ and $h>0$ yield $\E A(f)>0$. Inserting the first two moments gives
+The mean of the divergence of $H(f)\grad f$ is zero, since each derivative has zero constant coefficient. Thus $\E[h(f)\abs{\grad f}^2-fH(f)]=0$. The polynomial $A-Gh+tH$ has a positive minimum on $[-1,5/2]$. Together with $h>0$ this yields $\E A(f)>0$. Inserting the first two moments gives
 \begin{equation}\label{eq:force}
  \mathcal M:=\tfrac43-\E f^4+\tfrac73\E f^3>797/1000.
 \end{equation}

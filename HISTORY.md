@@ -1,12 +1,19 @@
 # Version history
 
+## 1.1.0 · 16 December 2026 · Unreleased
+
+- Strengthened Theorem 1.1 to comparison at an actual point and proved that every optimizer attains its infimum. The competing wave in Remark 1.2 still has no minimum.
+- Extended the gradient estimate by passing to unit scale. The moment and lattice estimates now require only pointwise strict positivity. This changes the hypotheses of intermediate lemmas in Moments, PeriodLattice, Orbits and SharpBound.
+- Added an explicit comparison with the hexagon, maximum over attained minima, optimal guaranteed level, a test for two balanced classes, and Corollary 1.4 on one-sided Fourier amplitudes.
+- Retained all four original comparison targets. Added six targets and expanded the audit to 50 declarations over 19 modules. Updated the manuscript, references, verification scripts and theorem map.
+
 ## 1.0.0 · 16 December 2026
 
 First repository edition of *The optimal infimum of a planar cosine sum*.
 
 - Included the article, its TeX sources, bibliography and PDF.
 - Reorganized the [standalone version](https://github.com/yxchen-leo/open-math-agents/tree/344f1035f5f452ac63df7271c663255e13bd86f4/research/mo-209236) for Lean 4.35.0 with pinned Mathlib dependencies.
-- Separated 4 independently stated proof obligations from the proofs. The [theorem map](docs/theorem-map.md) locates 26 audited declarations.
+- Separated 4 independently stated proof obligations from the proofs. The [original theorem map](https://github.com/yxchen-leo/planar-cosine-sums/blob/v1.0.0/docs/theorem-map.md) locates 26 audited declarations.
 - Added reproducible computations, source packaging, theorem comparison, kernel replay and a GitHub workflow.
 
 The modules exhibit a maximizing configuration for each allowed number of directions, treat an infimum without a minimum, and establish spatial moment limits and equality. The proof of the bound uses exact finite averages. The spatial limit statements use integrals.

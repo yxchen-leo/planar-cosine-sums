@@ -134,7 +134,7 @@ lemma coeff_val (a θ φ : Fin N → ℝ) (z : Plane) :
 end HexWave
 end
 
--- 20. The upper bound for the infimum, and the optimizing hexagonal configuration.
+-- 20. An actual comparison point, attainment at the optimum and the hexagonal example.
 noncomputable section
 namespace HexWave
 open Real Set Filter Finset
@@ -142,27 +142,57 @@ open scoped Topology
 
 open OMA.S_mo_209236
 
+lemma wave_bddBelow {N : ℕ} (a θ φ : Fin N → ℝ) :
+    BddBelow (Set.range (wave a θ φ)) := by
+  refine ⟨∑ i, -|a i|,?_⟩
+  rintro _ ⟨z,rfl⟩
+  unfold wave
+  apply sum_le_sum
+  intro i _
+  apply neg_le_of_abs_le
+  rw [abs_mul]
+  exact (mul_le_mul_of_nonneg_left (abs_cos_le_one _) (abs_nonneg _)).trans_eq (mul_one _)
+
+/-- The competitor may have no minimum. Nevertheless one can compare at an
+    actual point of the plane, with no loss of ε. -/
+theorem exists_point {N : ℕ} (a θ φ : Fin N → ℝ)
+    (hi : Function.Injective θ) (ht : ∀ i, θ i ∈ Set.Ico 0 π)
+    (ha : ∑ i, a i^2 = 1) :
+    ∃ z : ℝ × ℝ, wave a θ φ z ≤ -(√3)/2 := by
+  obtain ⟨z,hz⟩ := wave_point (shell_all θ) (rot_all θ) (herm_all a θ φ)
+    (mass_all a θ φ hi ht ha)
+  refine ⟨z,?_⟩
+  rw [coeff_val] at hz
+  apply le_of_mul_le_mul_left _ (show (0:ℝ) < 2 / √3 by positivity)
+  rwa [show (2 / √3) * (-√3/2) = (-1:ℝ) by field_simp]
+
+/-- In particular, an optimal lower bound for an individual wave forces
+    that wave to have a true minimum at the same level. -/
+theorem optimizer_attains {N : ℕ} (a θ φ : Fin N → ℝ)
+    (hi : Function.Injective θ) (ht : ∀ i, θ i ∈ Set.Ico 0 π)
+    (ha : ∑ i, a i^2 = 1)
+    (optimal : ∀ z, -(√3)/2 ≤ wave a θ φ z) :
+    IsLeast (Set.range (wave a θ φ)) (-(√3)/2) := by
+  obtain ⟨z,hz⟩ := exists_point a θ φ hi ht ha
+  refine ⟨⟨z,le_antisymm hz (optimal z)⟩,?_⟩
+  rintro _ ⟨y,rfl⟩
+  exact optimal y
+
+/-- Every competitor whose infimum is optimal achieves a minimum. -/
+theorem inf_eq_implies_minimum {N : ℕ} (a θ φ : Fin N → ℝ)
+    (hi : Function.Injective θ) (ht : ∀ i, θ i ∈ Set.Ico 0 π)
+    (ha : ∑ i, a i^2 = 1) (he : bottom a θ φ = -(√3)/2) :
+    IsLeast (Set.range (wave a θ φ)) (-(√3)/2) := by
+  apply HexWave.optimizer_attains a θ φ hi ht ha
+  intro z
+  rw [← he]
+  exact csInf_le (wave_bddBelow a θ φ) (Set.mem_range_self z)
+
 lemma bottom_bound {N : ℕ} (a θ φ : Fin N → ℝ)
     (hi : Function.Injective θ) (ht : ∀ i, θ i ∈ Set.Ico 0 π)
     (ha : ∑ i, a i^2 = 1) : bottom a θ φ ≤ -√3/2 := by
-  have bb : BddBelow (Set.range (wave a θ φ)) := by
-    refine ⟨∑ i, -|a i|,?_⟩
-    rintro _ ⟨z,rfl⟩
-    unfold wave
-    apply sum_le_sum
-    intro i _
-    have h (t : ℝ) : -|a i| ≤ a i * cos t := by
-      apply neg_le_of_abs_le
-      rw [abs_mul]
-      exact (mul_le_mul_of_nonneg_left (abs_cos_le_one t) (abs_nonneg _)).trans_eq (mul_one _)
-    exact h _
-  have hr : 0 < √3 := by positivity
-  have low (z : Plane) : 2/√3 * bottom a θ φ ≤ val (allVec θ) (coeff a θ φ) z := by
-    rw [coeff_val]
-    exact mul_le_mul_of_nonneg_left (csInf_le bb (Set.mem_range_self z)) (by positivity)
-  have h := wave_bound (shell_all θ) (rot_all θ) (herm_all a θ φ) (mass_all a θ φ hi ht ha) low
-  rw [div_mul_eq_mul_div] at h
-  linarith only [(div_le_iff₀ hr).mp h]
+  obtain ⟨z,hz⟩ := exists_point a θ φ hi ht ha
+  exact (csInf_le (wave_bddBelow a θ φ) (Set.mem_range_self z)).trans hz
 
 lemma hex_low (z : Plane) : -√3/2 ≤ hex z := by
   let b := z.1/2 + √3*z.2/2

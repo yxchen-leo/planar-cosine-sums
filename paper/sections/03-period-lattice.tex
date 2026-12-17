@@ -1,5 +1,5 @@
 \section{One class of frequencies and its period lattice}\label{s:lattice}
-Group the unoriented lines by their angles modulo $\pi/3$, discarding classes with zero total squared amplitude. Fix one class of mass $x^2=\sum_{\text{class}} a_i^2>0$. Orient its three lines so that $e_1+e_2+e_3=0$, inserting absent terms with zero amplitude. By changing phases we can use nonnegative weights. The class contributes
+Group the lines by angle modulo $\pi/3$. Fix a class of mass $x^2=\sum_{\text{class}} a_i^2>0$. Insert missing lines with zero weight and orient the triple so $e_1+e_2+e_3=0$. Absorbing signs into phases, its contribution to $f$ is
 \[
  g(z)=\frac{2x}{3}\sum_{j=1}^3 b_j\cos(e_j\cdot z+\eta_j),
  \qquad b_j\ge0,\qquad \sum_{j=1}^3 b_j^2=3.
@@ -7,7 +7,7 @@ Group the unoriented lines by their angles modulo $\pi/3$, discarding classes wi
 Put $w=(b_1+b_2+b_3)/3$, $p=xw$ and $V=2(1-x^2)/3$. Then $1/\sq\le w\le 1$.
 
 \subsection*{Separation on the circle}
-Let $L=\Z e_1+\Z e_2$ and $\Lambda=\{v:e_j\cdot v\in2\pi\Z,\ j=1,2\}$. For fixed $z$, average $f(z+v)$ over integer boxes in a basis of $\Lambda$. The mean of an exponential vanishes by geometric summation unless its frequency belongs to $L$. Indeed, for a dual basis $v_1,v_2$ of periods with $e_i\cdot v_j=2\pi\delta_{ij}$, the mean factors into two one-dimensional geometric sums divided by their lengths. Both sums survive exactly when the two coefficients in the $e_1,e_2$ basis are integers. All frequencies of $g$ survive.
+Let $L=\Z e_1+\Z e_2$ and $\Lambda=\{v:e_j\cdot v\in2\pi\Z,\ j=1,2\}$. Choose a basis $v_1,v_2$ of $\Lambda$ with $e_i\cdot v_j=2\pi\delta_{ij}$. For fixed $z$, average over translates by $m v_1+n v_2$ with $|m|,|n|\le K$, $m,n\in\Z$. Each character average factors into two normalized geometric sums. As $K\to\infty$ it vanishes unless both frequency coordinates in the basis $e_1,e_2$ are integers. Thus precisely the frequencies in $L$ survive.
 
 The signed frequencies outside the class have distinct nonzero cosets modulo $L$. Indeed, $\abs{m e_1+n e_2}^2=m^2-mn+n^2$. The only nonzero vectors of $L$ of length at most two are rotations through multiples of $\pi/3$ of $e_1,e_1-e_2,2e_1$. This follows by listing $\abs n\le2$ in $(m-n/2)^2+3n^2/4\le4$. See Figure~\ref{fig:chords}.
 For these three differences, possible endpoint pairs are $(-e_2,e_3)$, $(e_1,e_2)$ and $(e_1,-e_1)$. A fixed nonzero difference determines a chord up to negating and reversing its endpoints. Thus any such pair lies entirely in the selected class. A unit vector belonging to $L$ itself is one of the six signed directions by the same enumeration.
@@ -33,11 +33,11 @@ The exterior sum $f-g$ and its gradient have mean zero. In their squared norms o
 \[
  V+\abs{\grad g(z)}^2\le\tfrac94(1+g(z))-\tfrac{11}{20}\big((1+g(z))^2+V\big).
 \]
-In particular $1+g\ge(31/45)V$. Since $62/135>9/20$, and $g=f$ when $x=1$, periodicity gives
+For $x<1$ this gives $1+g\ge(31/45)V=(62/135)(1-x^2)>(9/20)(1-x^2)$. For $x=1$ we have $g=f>-1$. Since $g$ attains its minimum on a compact period cell, in either case
 \begin{equation}\label{eq:class}
  -\min g<1-\tfrac9{20}(1-x^2).
 \end{equation}
-For any displacement $v$, average the product $(1+f(z))(1+f(z+v))$ under the same lattice translation at both points. The product is nonnegative and each exterior pair contributes a cosine. Thus
+For any $v$, average $(1+f(z))(1+f(z+v))\ge0$ over the same lattice translations of $z$. Each exterior pair contributes a cosine, giving
 \begin{equation}\label{eq:pair}
  (1+g(z))(1+g(z+v))\ge-\tfrac23\sum_{i\ \mathrm{outside}}a_i^2\cos(u_i\cdot v).
 \end{equation}

@@ -5,7 +5,13 @@
     "PlanarCosineSumsClaim.optimum",
     "PlanarCosineSumsClaim.hexagon",
     "PlanarCosineSumsClaim.second_moment",
-    "PlanarCosineSumsClaim.no_minimum"
+    "PlanarCosineSumsClaim.no_minimum",
+    "PlanarCosineSumsClaim.pointwise",
+    "PlanarCosineSumsClaim.attainment",
+    "PlanarCosineSumsClaim.comparison",
+    "PlanarCosineSumsClaim.max_of_minima",
+    "PlanarCosineSumsClaim.max_guarantee",
+    "PlanarCosineSumsClaim.fourier_share"
   ],
   "definition_names": [],
   "permitted_axioms": [

@@ -328,5 +328,30 @@ lemma gradient {s : Finset Plane} (hs : ∀ v ∈ s, dot v v = 1)
   rw [one_smul,defect_trans,val_trans,defect] at h
   exact ⟨le_of_not_ge (fun e => h (Or.inr e)),sub_nonpos.mp (le_of_not_ge (fun e => h (Or.inl e)))⟩
 
+/-- Pass to the endpoint through r • c, 0 ≤ r < 1. Translates may approach -1. -/
+lemma gradient_weak {s : Finset Plane} (hs : ∀ v ∈ s, dot v v = 1)
+    (c : Coefs) (lower : ∀ z, -1 ≤ val s c z) (z : Plane) :
+    val s c z ≤ 5/2 ∧ energy s c z ≤ major (val s c z) := by
+  let K : Set ℝ := {r | val s (r • trans c z) 0 ≤ 5/2 ∧ defect s (r • trans c z) 0 ≤ 0}
+  have hc : Continuous (fun r : ℝ => r • trans c z) := continuous_id.smul continuous_const
+  have closed : IsClosed K :=
+    (isClosed_le ((val_cont s).comp hc) continuous_const).inter
+      (isClosed_le ((defect_cont s).comp hc) continuous_const)
+  have sub : Set.Ico (0:ℝ) 1 ⊆ K := by
+    intro r hr
+    have hlow (y : Plane) : -r ≤ val s (r • c) y := by
+      rw [val_scale]
+      simpa using mul_le_mul_of_nonneg_left (lower y) hr.1
+    have h := gradient hs (r • c) (-r) (neg_lt_neg hr.2) hlow z
+    change val s (r • trans c z) 0 ≤ 5/2 ∧ defect s (r • trans c z) 0 ≤ 0
+    rw [← trans_smul, val_trans, defect_trans, defect, sub_nonpos]
+    exact h
+  have limit : (1:ℝ) ∈ closure (Set.Ico (0:ℝ) 1) := by
+    rw [closure_Ico (by norm_num : (0:ℝ) ≠ 1)]
+    exact ⟨zero_le_one,le_rfl⟩
+  have h := closure_minimal sub closed limit
+  change val s ((1:ℝ) • trans c z) 0 ≤ 5/2 ∧ defect s ((1:ℝ) • trans c z) 0 ≤ 0 at h
+  rwa [one_smul,val_trans,defect_trans,defect,sub_nonpos] at h
+
 end HexWave
 end

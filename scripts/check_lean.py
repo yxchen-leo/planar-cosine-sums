@@ -19,6 +19,8 @@ PACKAGE = ROOT / "lean"
 PIN = "eb6cafb7290e8bd5f2937522d8d804f58f02bafc"
 MATHLIB = "56a005855ea17e0b0958f73ec801ae140b0a1679"
 TOOLCHAIN = "leanprover/lean4:v4.35.0"
+TARGET_COUNT = 10
+AUDITED_COUNT = 50
 
 
 def need(test: bool, message: str) -> None:
@@ -86,7 +88,7 @@ def environment(work: Path, mathlib: Path | None) -> tuple[dict, dict]:
 def inspect(audit: dict, config: dict, files: dict) -> list[str]:
     targets = config["theorem_names"]
     names = [*targets, *audit["additional_theorems"]]
-    need(len(targets) == 4 and len(names) == 26 and len(set(names)) == len(names)
+    need(len(targets) == TARGET_COUNT and len(names) == AUDITED_COUNT and len(set(names)) == len(names)
          and all(re.fullmatch(r"[A-Za-z0-9_.]+", n) for n in names),
          "Invalid or incomplete list of theorems")
     need(config["challenge_module"] == "Challenge" and config["solution_module"] == "Solution"
@@ -103,9 +105,13 @@ def inspect(audit: dict, config: dict, files: dict) -> list[str]:
         imports = re.findall(r"(?m)^(?:public )?import (.+)$", text)
         need(imports == row["imports"] and set(imports) <= done and "Challenge" not in imports,
              f"Unexpected imports in {name}")
+        if name in ("Challenge", "Solution"):
+            listed = ["PlanarCosineSumsClaim." + n
+                      for n in re.findall(r"(?m)^theorem ([A-Za-z0-9_]+)\b", text)]
+            need(listed == targets, f"Interface differs from comparator targets in {name}")
         if name == "Challenge":
-            need(imports == ["Mathlib"] and len(re.findall(r"(?m)^\s*sorry\s*$", text)) == 4,
-                 "Challenge must contain exactly the 4 independent proof obligations")
+            need(imports == ["Mathlib"] and len(re.findall(r"(?m)^\s*sorry\s*$", text)) == len(targets),
+                 "Challenge must contain exactly the independent proof obligations")
         else:
             forbidden = r"\b(sorry|admit|sorryAx|axiom|native_decide|ofReduceBool|ofReduceNat|unsafe)\b"
             need(not re.search(forbidden, text), f"Unexpected proof shortcut in {name}")
@@ -130,9 +136,9 @@ def compile_modules(audit: dict, work: Path, lean: Path, env: dict) -> None:
         need(not result.returncode and obj.is_file(), result.stdout or f"Failed {module}")
         warnings = [line for line in result.stdout.splitlines() if "warning:" in line]
         if module == "Challenge":
-            need(len(warnings) == 4 and all("declaration uses " in line and "sorry" in line
-                                           for line in warnings), result.stdout)
-            print("Challenge contains 4 intentional placeholders outside the proof graph.")
+            need(len(warnings) == TARGET_COUNT and all(
+                "declaration uses " in line and "sorry" in line for line in warnings), result.stdout)
+            print(f"Challenge contains {TARGET_COUNT} intentional placeholders outside the proof graph.")
         else:
             need(not warnings, result.stdout)
 

@@ -125,15 +125,7 @@ theorem sharp_bound (hi : Function.Injective θ) (ht : ∀ i, θ i ∈ Set.Ico 0
 theorem recover (h :
     ∀ b : ℝ, (∀ z, 0 ≤ shifted a θ φ b 1 z) → b^2+1/2 ≤ (5/3)*b^2) :
     bottom a θ φ ≤ -√3/2 := by
-  have bb : BddBelow (Set.range (wave a θ φ)) := by
-    refine ⟨∑ i, -|a i|,?_⟩
-    rintro _ ⟨z,rfl⟩
-    unfold wave
-    apply sum_le_sum
-    intro i _
-    apply neg_le_of_abs_le
-    rw [abs_mul]
-    exact (mul_le_mul_of_nonneg_left (abs_cos_le_one _) (abs_nonneg _)).trans_eq (mul_one _)
+  have bb := wave_bddBelow a θ φ
   have h0 : bottom a θ φ ≤ 0 := by
     by_contra! hp
     have hbad := h 0 (fun z => by

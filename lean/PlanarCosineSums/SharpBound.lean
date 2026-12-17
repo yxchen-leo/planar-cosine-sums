@@ -32,7 +32,7 @@ lemma amp_bd (c : Coefs) (u : Plane) : amp c u ^ 2 ≤ 3*part c u := by
 
 set_option maxHeartbeats 1800000 in
 lemma best_score (h : Shell s) (hr : ∀ v ∈ s, rot v ∈ s) (hc : Herm s c) (hu : u ∈ s)
-    (hm : mass s c = 2/3) {r : ℝ} (ha0 : -1 < r) (low : ∀ z, r ≤ val s c z)
+    (hm : mass s c = 2/3) (low : ∀ z, -1 < val s c z)
     {A B D : ℝ} (F : Form u c A B D) (ht : 0 ≤ A+B+D) (ht' : A+B+D ≤ π)
     (hab : ‖c (rot u)‖ ≤ ‖c u‖) (had : ‖c (rot (rot u))‖ ≤ ‖c u‖) :
     2*score c u ≤ 159/200*(3*part c u) := by
@@ -72,9 +72,9 @@ lemma best_score (h : Shell s) (hr : ∀ v ∈ s, rot v ∈ s) (hc : Herm s c) (
   have hda : d ≤ a := (mul_le_mul_iff_right₀ hx).mp (by linarith only [ha,hd,had])
   have ham : 1 ≤ a := by
     nlinarith only [ha0',e1,mul_self_le_mul_self hb0 hba,mul_self_le_mul_self hd0 hda]
-  have hcor := cor_bound h hr hc hu ha0 low F ht ht' hv h2
+  have hcor := cor_bound h hr hc hu low F ht ht' hv h2
   rw [hw] at hcor
-  have hi := spread h hr hc hu ha0 low F ha hb hd hx.le hb0 hd0 hv
+  have hi := spread h hr hc hu low F ha hb hd hx.le hb0 hd0 hv
   have hsm := class_large ham hb0 hd0 hba hda e1 e2 hx h1 hi hcor
   have hscore := class_small ha0' hb0 hd0 e1 e2 hx.le hsm hcor
   have hscaled := mul_le_mul_of_nonneg_left hscore (sq_nonneg x)
@@ -88,11 +88,11 @@ lemma best_score (h : Shell s) (hr : ∀ v ∈ s, rot v ∈ s) (hc : Herm s c) (
   exact hs.trans_le (hscaled.trans_eq (by rw [he,mul_comm]))
 
 lemma max_score (h : Shell s) (hr : ∀ v ∈ s, rot v ∈ s) (hc : Herm s c) (hu : u ∈ s)
-    (hm : mass s c = 2/3) {r : ℝ} (ha0 : -1 < r) (low : ∀ z, r ≤ val s c z)
+    (hm : mass s c = 2/3) (low : ∀ z, -1 < val s c z)
     (hab : ‖c (rot u)‖ ≤ ‖c u‖) (had : ‖c (rot (rot u))‖ ≤ ‖c u‖) :
     2*score c u ≤ 159/200*(3*part c u) := by
   obtain ⟨w,hw,h1,h2,h3,A,B,D,F,hl,hh⟩ := orient h hr hc hu
-  have e := best_score h hr hc hw hm ha0 low F hl hh (by rwa [h1,h2]) (by rwa [h1,h3])
+  have e := best_score h hr hc hw hm low F hl hh (by rwa [h1,h2]) (by rwa [h1,h3])
   simpa only [score,part,h1,h2,h3] using e
 
 lemma rot_score (c : Coefs) (u : Plane) : score c (rot u) = score c u := by
@@ -104,17 +104,17 @@ lemma rot_part (c : Coefs) (u : Plane) : part c (rot u) = part c u := by
   ring
 
 lemma all_score (h : Shell s) (hr : ∀ v ∈ s, rot v ∈ s) (hc : Herm s c) (hu : u ∈ s)
-    (hm : mass s c = 2/3) {r : ℝ} (ha0 : -1 < r) (low : ∀ z, r ≤ val s c z) :
+    (hm : mass s c = 2/3) (low : ∀ z, -1 < val s c z) :
     2*score c u ≤ 159/200*(3*part c u) := by
   rcases le_total ‖c (rot u)‖ ‖c u‖ with hab|hba
   · rcases le_total ‖c (rot (rot u))‖ ‖c u‖ with had|hda
-    · exact max_score h hr hc hu hm ha0 low hab had
-    simpa only [rot_score,rot_part] using max_score h hr hc (hr _ (hr _ hu)) hm ha0 low
+    · exact max_score h hr hc hu hm low hab had
+    simpa only [rot_score,rot_part] using max_score h hr hc (hr _ (hr _ hu)) hm low
       (by rw [rot3]; exact hda) (by rw [rot3]; exact hab.trans hda)
   rcases le_total ‖c (rot (rot u))‖ ‖c (rot u)‖ with hbd|hdb
-  · simpa only [rot_score,rot_part] using max_score h hr hc (hr _ hu) hm ha0 low
+  · simpa only [rot_score,rot_part] using max_score h hr hc (hr _ hu) hm low
       hbd (by rw [rot3]; exact hba)
-  simpa only [rot_score,rot_part] using max_score h hr hc (hr _ (hr _ hu)) hm ha0 low
+  simpa only [rot_score,rot_part] using max_score h hr hc (hr _ (hr _ hu)) hm low
     (by rw [rot3]; exact hba.trans hdb) (by rw [rot3]; exact hdb)
 
 lemma sum_triple (hr : ∀ v ∈ s, rot v ∈ s) (f : Plane → ℝ) :
@@ -122,11 +122,11 @@ lemma sum_triple (hr : ∀ v ∈ s, rot v ∈ s) (f : Plane → ℝ) :
   rw [sum_add_distrib,sum_add_distrib,sum_rot hr (fun v => f (rot v)),sum_rot hr f]
   ring
 
-lemma wave_bound (h : Shell s) (hr : ∀ v ∈ s, rot v ∈ s) (hc : Herm s c)
-    (hm : mass s c = 2/3) {r : ℝ} (low : ∀ z, r ≤ val s c z) : r ≤ -1 := by
-  by_contra! ha
-  have ht := concentrated h hr hc hm ha low
-  have hb := sum_le_sum (s := s) (fun v hv => all_score h hr hc hv hm ha low)
+lemma wave_point (h : Shell s) (hr : ∀ v ∈ s, rot v ∈ s) (hc : Herm s c)
+    (hm : mass s c = 2/3) : ∃ z, val s c z ≤ -1 := by
+  by_contra! low
+  have ht := concentrated h hr hc hm low
+  have hb := sum_le_sum (s := s) (fun v hv => all_score h hr hc hv hm low)
   rw [← mul_sum,← mul_sum,← mul_sum] at hb
   have hscore : (∑ v ∈ s, score c v) = 3*(∑ v ∈ s, contribution c v) := by
     rw [← sum_triple hr (contribution c)]
@@ -137,6 +137,11 @@ lemma wave_bound (h : Shell s) (hr : ∀ v ∈ s, rot v ∈ s) (hc : Herm s c)
   have hpart : (∑ v ∈ s, part c v) = 3*mass s c :=
     sum_triple hr (fun v => ‖c v‖^2)
   linarith only [ht,hb,hscore,hpart,hm]
+
+lemma wave_bound (h : Shell s) (hr : ∀ v ∈ s, rot v ∈ s) (hc : Herm s c)
+    (hm : mass s c = 2/3) {r : ℝ} (low : ∀ z, r ≤ val s c z) : r ≤ -1 := by
+  obtain ⟨z,hz⟩ := wave_point h hr hc hm
+  exact (low z).trans hz
 
 end HexWave
 end

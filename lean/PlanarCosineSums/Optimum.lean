@@ -85,14 +85,22 @@ def values (N : ℕ) : Set ℝ :=
        (∀ i, θ i ∈ Ico 0 π ∧ φ i ∈ Ico 0 π) ∧
        (∑ i, a i^2) = 1 ∧ bottom a θ φ = b}
 
+/-- An admissible realization of the same hexagonal wave at every prescribed size. -/
+theorem realization (N : ℕ) (hN : 3 ≤ N) :
+    ∃ a θ φ : Fin N → ℝ, Function.Injective θ ∧
+      (∀ i, θ i ∈ Ico 0 π ∧ φ i ∈ Ico 0 π) ∧
+      (∑ i, a i^2) = 1 ∧ wave a θ φ = hex := by
+  obtain ⟨n,rfl⟩ := Nat.exists_eq_add_of_le hN
+  rw [Nat.add_comm]
+  exact ⟨weight,angle,fun _ => 0,(angle_mono _).injective,
+    fun i => ⟨angles i,le_rfl,pi_pos⟩,norm_eq n,wave_eq n⟩
+
 theorem optimum (N : ℕ) (hN : 3 ≤ N) : IsGreatest (values N) (-√3/2) := by
   constructor
-  · obtain ⟨n,rfl⟩ := Nat.exists_eq_add_of_le hN
-    rw [Nat.add_comm]
-    refine ⟨weight,angle,fun _ => 0,(angle_mono _).injective,
-      fun i => ⟨angles i,le_rfl,pi_pos⟩,norm_eq n,?_⟩
-    rw [bottom,wave_eq]
-    exact OMA.S_mo_209236.main.1.csInf_eq
+  · obtain ⟨a,θ,φ,hi,ht,ha,hw⟩ := realization N hN
+    refine ⟨a,θ,φ,hi,ht,ha,?_⟩
+    rw [bottom,hw]
+    exact HexWave.hex_best.csInf_eq
   rintro _ ⟨a,θ,φ,hθ,hφ,ha,rfl⟩
   exact OMA.S_mo_209236.main.2 N hN a θ φ hθ hφ ha
 
