@@ -2,6 +2,8 @@
 
 Revision 1.1.0 · [Manifest and environment](manifest.json) · [SHA-256 inventory](SHA256SUMS)
 
+The 18 December 2026 layout update preserves the manuscript version. The [paper log](paper.log) covers the new PDF and source archive. The Lean log covers the unchanged proof sources.
+
 | Check | Recorded result |
 | --- | --- |
 | [Lean reconstruction](lean.log) | 19 project modules built from source with the pinned dependencies |
@@ -9,7 +11,8 @@ Revision 1.1.0 · [Manifest and environment](manifest.json) · [SHA-256 inventor
 | Independent interface | 10 statements and their referenced definitions matched in `Lake.Check` |
 | Kernel | `leanchecker --from-export` accepted the solution with all audited declarations and their dependencies |
 | [Exact examples](computations.log) | All recorded values reproduced |
-| [Manuscript](paper.log) | Tectonic built the paper directly and again after ZIP extraction |
+| [Manuscript](paper.log) | Tectonic built the paper and its extracted archive. pdfLaTeX also compiled the archive. |
+| [Margins](../scripts/check_pdf.py) | All 10 pages passed the one-inch check, including running heads and page numbers. |
 
 The 10 `sorry` placeholders belong exclusively to the deliberately separate challenge module. The proof modules contain none. The recorded comparison used the public Lake libraries on Windows. The optional Linux command has its own CI output.
 
@@ -22,5 +25,5 @@ Run `python scripts/verify_release.py` to verify the checkout. The manifest cove
 The deterministic source bundle `PlanarCosineSums-arXiv.zip` has 49 entries. Recreate it with `python scripts/package_arxiv.py --test`. Its SHA-256 digest is
 
 ```text
-e484f791465e4ee5a12b95bd6fc90d2ce39f0d76dd1d5e1055312133c7addc17
+af77f1817ae3ab3e6aa21b2179365a6544d5b23f355481a3007f127efdc26dde
 ```

@@ -1,6 +1,6 @@
 # The optimal infimum of a planar cosine sum
 
-**Chen Yanxi** · Revision 1.1.0 · 16 December 2026 · 9 pages
+**Chen Yanxi** · Revision 1.1.0 · 16 December 2026 · Typeset 18 December 2026 · 10 pages
 
 [Read the paper](output/pdf/PlanarCosineSums.pdf) · [TeX](paper/main.tex) · [Theorem map](docs/theorem-map.md) · [Lean proofs](lean/Solution.lean) · [Verification record](verification/README.md)
 

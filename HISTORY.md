@@ -1,5 +1,11 @@
 # Version history
 
+## Typesetting update · 18 December 2026
+
+- The 10-page PDF leaves at least one inch of clear space on each side, including above the running title and below the page number. The abstract, notes, running heads and references use 10-point type.
+- Added a [page margin check](scripts/check_pdf.py) and refreshed the [verification record](verification/README.md) and source archive digest.
+- The manuscript date, mathematical text, numbering, Lean sources and licenses are unchanged.
+
 ## 1.1.0 · 17 December 2026
 
 - Strengthened Theorem 1.1 to comparison at an actual point and proved that every optimizer attains its infimum. The competing wave in Remark 1.2 still has no minimum.
