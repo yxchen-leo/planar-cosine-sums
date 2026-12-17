@@ -1,6 +1,6 @@
 # Version history
 
-## 1.1.0 · 16 December 2026 · Unreleased
+## 1.1.0 · 17 December 2026
 
 - Strengthened Theorem 1.1 to comparison at an actual point and proved that every optimizer attains its infimum. The competing wave in Remark 1.2 still has no minimum.
 - Extended the gradient estimate by passing to unit scale. The moment and lattice estimates now require only pointwise strict positivity. This changes the hypotheses of intermediate lemmas in Moments, PeriodLattice, Orbits and SharpBound.

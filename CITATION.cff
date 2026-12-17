@@ -8,6 +8,7 @@ authors:
     given-names: Yanxi
 type: software
 version: 1.1.0
+date-released: 2026-12-17
 abstract: A normalized finite sum of cosines on the plane with distinct unoriented unit frequencies
   takes a value at most minus the square root of three divided by two. For each N at least three
   the hexagonal triple realizes the sharp bound. Every optimizer attains its minimum. Nonnegative
