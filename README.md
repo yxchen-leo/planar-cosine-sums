@@ -2,15 +2,15 @@
 
 **Chen Yanxi** · Revision 1.1.0 · 16 December 2026 · Typeset 18 December 2026 · 10 pages
 
-[Read the paper](output/pdf/PlanarCosineSums.pdf) · [TeX](paper/main.tex) · [Theorem map](docs/theorem-map.md) · [Lean proofs](lean/Solution.lean) · [Verification record](verification/README.md)
+[Read the paper](output/pdf/PlanarCosineSums.pdf) · [TeX](paper/main.tex) · [Theorem map](docs/theorem-map.md) · [Lean proofs](lean/Solution.lean) · [Verification record](verification/README.md) · [Releases](https://github.com/yxchen-leo/planar-cosine-sums/releases)
 
 Let $U(z)=\sum_i a_i\cos(u_i\cdot z+\phi_i)$ have $N\ge3$ distinct unoriented unit directions in the plane and real coefficients with $\sum_i a_i^2=1$. For every such $U$ there is a point $z$ with
 
 $$
-U(z)\le \min_w U_*(w)=-\frac{\sqrt 3}{2},
+U(z)\le \min_w U_*(w)=-\frac{\sqrt 3}{2}.
 $$
 
-where $U_*$ is the equally weighted hexagonal triple with any remaining coefficients zero. Thus the largest infimum and the largest attained minimum are both $-\sqrt3/2$. **Every optimizer attains its minimum.** A different three-term sum has no minimum.
+The hexagonal triple $U_*$ uses directions at angles $0,\pi/3,2\pi/3$, zero phases and weights $1/\sqrt3$. Any remaining directions have zero weight. Thus the largest infimum and the largest attained minimum are both $-\sqrt3/2$. **Every optimizer attains its minimum.** A different three-term sum has no minimum.
 
 [Original question, MO209236](https://mathoverflow.net/questions/209236) · [Proof outline](docs/proof-outline.md) · [History](HISTORY.md)
 

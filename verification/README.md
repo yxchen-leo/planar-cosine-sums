@@ -1,6 +1,6 @@
 # Verification record
 
-Revision 1.1.0 · [Manifest and environment](manifest.json) · [SHA-256 inventory](SHA256SUMS)
+Revision 1.1.0 (manuscript) · Repository v1.1.1 · [Manifest and environment](manifest.json) · [SHA-256 inventory](SHA256SUMS)
 
 The 18 December 2026 layout update preserves the manuscript version. The [paper log](paper.log) covers the new PDF and source archive. The Lean log covers the unchanged proof sources.
 
@@ -21,6 +21,8 @@ An additional local check exported the same 50 declarations from a separate buil
 The rational computation verifies the scalar comparisons, including Bernstein coefficients on 64 subintervals and a short lattice-vector enumeration. Lean proves the inequalities without consuming this Python output. The limits of the formalization are documented in the [theorem map](../docs/theorem-map.md). The logs describe local checks. No priority determination or external mathematical review is implied.
 
 Run `python scripts/verify_release.py` to verify the checkout. The manifest covers the material and logs. The checksum list additionally covers the manifest and excludes itself. A digest confirms consistency with this version. The [reproduction guide](../docs/reproducibility.md) explains how to rerun the checks.
+
+The GitHub release attaches a TeX-only `paper-source.zip` for the manuscript. The larger bundle below also contains Lean and Python files, so its digest is different.
 
 The deterministic source bundle `PlanarCosineSums-arXiv.zip` has 49 entries. Recreate it with `python scripts/package_arxiv.py --test`. Its SHA-256 digest is
 
