@@ -20,7 +20,9 @@ PIN = "eb6cafb7290e8bd5f2937522d8d804f58f02bafc"
 MATHLIB = "56a005855ea17e0b0958f73ec801ae140b0a1679"
 TOOLCHAIN = "leanprover/lean4:v4.35.0"
 TARGET_COUNT = 10
-AUDITED_COUNT = 50
+AUDITED_COUNT = 323
+SUPPORT = ROOT / "scripts" / "PaperChecks.lean"
+EXTRA = ROOT / "scripts" / "paper-audit.json"
 
 
 def need(test: bool, message: str) -> None:
@@ -40,8 +42,11 @@ def inputs() -> dict[str, str]:
     for path in ("lakefile.toml", "lean-toolchain", "lake-manifest.json",
                  "audit.json", "comparator.json"):
         files.append(PACKAGE / path)
-    return {p.relative_to(PACKAGE).as_posix(): hashlib.sha256(p.read_bytes()).hexdigest()
+    data = {p.relative_to(PACKAGE).as_posix(): hashlib.sha256(p.read_bytes()).hexdigest()
             for p in sorted(files)}
+    for path in (SUPPORT, EXTRA):
+        data["scripts/" + path.name] = hashlib.sha256(path.read_bytes()).hexdigest()
+    return data
 
 
 def load(name: str) -> dict:
@@ -96,7 +101,28 @@ def inspect(audit: dict, config: dict, files: dict) -> list[str]:
          and set(config["permitted_axioms"]) == check_axioms.STANDARD,
          "Unexpected comparator policy")
     done = {"Mathlib"}
-    sources = set()
+    sources = {"scripts/PaperChecks.lean"}
+    supp = SUPPORT.read_text("utf-8")
+    forbidden = r"\b(sorry|admit|sorryAx|axiom|native_decide|ofReduceBool|ofReduceNat|unsafe)\b"
+    need(supp.startswith("module\n\npublic import Solution\n")
+         and not re.search(forbidden, supp) and not re.search(r"\bChallenge\b", supp),
+         "Unexpected dependency or shortcut in PaperChecks")
+    found = set()
+    for rel in sorted(f for f in files if f.endswith(".lean") and f != "Challenge.lean"):
+        src = SUPPORT if rel == "scripts/PaperChecks.lean" else PACKAGE / rel
+        namespace = ""
+        for line in src.read_text("utf-8").splitlines():
+            if line.startswith("namespace "):
+                need(not namespace, f"Review nested namespace in {rel}")
+                namespace = line.split()[1] + "."
+            if line.startswith("end "):
+                namespace = ""
+            match = re.match(r"^(?:@\[.*\] )?(?:lemma|theorem) (\S+)", line)
+            if match:
+                name = namespace + match[1]
+                need(namespace and name not in found, f"Review declaration {name}")
+                found.add(name)
+    need(found == set(names), f"Declaration inventory mismatch {sorted(found ^ set(names))}")
     for row in audit["modules"]:
         name = row["module"]
         rel = name.replace(".", "/") + ".lean"
@@ -113,7 +139,6 @@ def inspect(audit: dict, config: dict, files: dict) -> list[str]:
             need(imports == ["Mathlib"] and len(re.findall(r"(?m)^\s*sorry\s*$", text)) == len(targets),
                  "Challenge must contain exactly the independent proof obligations")
         else:
-            forbidden = r"\b(sorry|admit|sorryAx|axiom|native_decide|ofReduceBool|ofReduceNat|unsafe)\b"
             need(not re.search(forbidden, text), f"Unexpected proof shortcut in {name}")
         sources.add(rel)
         done.add(name)
@@ -154,16 +179,27 @@ def verify(opts: argparse.Namespace) -> None:
     snapshot = inputs()
     audit = load("audit.json")
     config = load("comparator.json")
+    supplement = json.loads(EXTRA.read_text(encoding="utf-8"))
+    need(supplement["supplement"] == "PaperChecks", "Unknown supplement")
+    audit["additional_theorems"].extend(supplement["additional_theorems"])
     names = inspect(audit, config, snapshot)
     with tempfile.TemporaryDirectory(prefix="lean-proof-", dir=opts.temp_dir) as tmp:
         work = Path(tmp).resolve()
         tools, env = environment(work, opts.mathlib.resolve() if opts.mathlib else None)
         compile_modules(audit, work, tools["lean"], env)
+        print("BUILD PaperChecks", flush=True)
+        (work / SUPPORT.name).write_bytes(SUPPORT.read_bytes())
+        result = subprocess.run([tools["lean"], "-j1", "-DElab.async=false",
+                                 "-o", "PaperChecks.olean", SUPPORT.name],
+                                cwd=work, env=env, stdout=subprocess.PIPE,
+                                stderr=subprocess.STDOUT, encoding="utf-8", errors="replace")
+        need(not result.returncode and (work / "PaperChecks.olean").is_file()
+             and "warning:" not in result.stdout, result.stdout or "Failed PaperChecks")
         check_axioms.check(names, tools["lean"], work, env)
         check_comparator.verify(PACKAGE, work, env, tools, audit["additional_theorems"],
                                 opts.lake_comparator)
     need(inputs() == snapshot, "The Lean inputs changed during verification")
-    print(f"PASS {len(audit['modules'])} fresh builds, {len(names)} axiom reports, "
+    print(f"PASS {len(audit['modules'])} fresh project builds plus PaperChecks, {len(names)} axiom reports, "
           f"{len(config['theorem_names'])} statement comparisons and kernel replay.", flush=True)
 
 

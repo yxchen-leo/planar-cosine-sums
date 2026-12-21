@@ -33,8 +33,9 @@ Run from this directory in a shell with Lean available through elan.
     python scripts/check_computations.py
 
 The first check rebuilds the Lean files, reports axioms, compares the
-statements and replays the exported proof dependencies. The second checks
-the exact calculations described in computations/README.md.
+statements and replays the exported proof dependencies, including the
+auxiliary paper checks. The second checks the exact calculations described
+in computations/README.md.
 
 Further documentation and a theorem index are available at
 https://github.com/yxchen-leo/planar-cosine-sums
@@ -52,7 +53,8 @@ def gather() -> dict[str, bytes]:
         raise SystemExit("TeX source inventory mismatch")
     files = ["LICENSE", "NOTICE", "computations/README.md", "lean/UPSTREAM-NOTICE.txt", "lean/lean-toolchain",
              "lean/lakefile.toml", "lean/lake-manifest.json", "lean/comparator.json",
-             "lean/audit.json", "scripts/CheckExports.lean", "scripts/check_axioms.py",
+             "lean/audit.json", "scripts/CheckExports.lean", "scripts/PaperChecks.lean",
+             "scripts/paper-audit.json", "scripts/check_axioms.py",
              "scripts/check_comparator.py", "scripts/check_lean.py",
              "scripts/check_computations.py", "computations/finite.py",
              "computations/expected.txt"]

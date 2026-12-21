@@ -1,11 +1,16 @@
 \section{Two points constrain the mass of each class}\label{s:pair}
-We prove a second restriction on the pair $x,p$ from Section~\ref{s:lattice},
+The estimate \eqref{eq:class} constrains the minimum of $g$.
+We next use \eqref{eq:pair} to relate the class mass $x^2$ directly
+to $p=xw$. We claim
 \begin{equation}\label{eq:mass}
  \tfrac{13}{60}(1-x^2)\le(1-p)(1-0.965p).
 \end{equation}
 For instance, two classes of equal mass with three equal weights in each would have $x=p=1/\sqrt2$. Substitution gives $(1-p)(1-0.965p)<13/120$, contradicting \eqref{eq:mass}. This is the balanced pair raised in \notes{2499060}{note 2499061}.
 
-The key is to make the right side of \eqref{eq:pair} large on average while keeping both factors on the left under control.
+We will average \eqref{eq:pair} over three displacements.
+A uniform bound on the exterior cosines gives a lower bound on the
+averaged right-hand side. We choose the phases at the first point
+so that the averaged product on the left has a matching upper bound.
 
 \subsection*{Three displacements}
 Take $R=19/5$. For every unit vector $u$,
@@ -32,8 +37,17 @@ Averaging \eqref{eq:pair} with $v=-R e_j$ and using \eqref{eq:dir} now gives
 \[
  \tfrac{13}{60}(1-x^2)\le(1-p(c+\sq s))(1-p(Bc-Cs)).
 \]
-Both factors on the right are nonnegative since they are averages of translates of $1+f$. If $p\le0.4$, \eqref{eq:mass} follows from $13/60<0.6^2$. Otherwise subtract $(1-p)(1-Bp)$ from the last product and divide by $p$. The resulting expression is
+Both factors are nonnegative by lattice averaging of $1+f$.
+For $p\le0.4$ the right side of \eqref{eq:mass} is at least
+$0.6^2>13/60$. For $p>0.4$, subtract $(1-p)(1-Bp)$ from the
+product involving $c,s$ and divide by $p$. This gives
 \[
  (1+B)(1-c)-p(B+\sq C)s^2+s\big[C-\sq+pc(\sq B-C)\big].
 \]
-By Section~\ref{s:arith}, $0.965<B<1$ and $1.66<C<\sq$. The bracket is a convex combination of $C-\sq$ and $\sq(B-1)$. Also $1-c=s^2/(1+c)\le2s^2/3$ and $p(B+\sq C)>4/3$. The expression is therefore nonpositive, proving \eqref{eq:mass}.
+Section~\ref{s:arith} gives $0.965<B<1$ and $1.66<C<\sq$.
+The coefficient of $s$ in brackets is the convex combination of
+$C-\sq$ and $\sq(B-1)$ with weights $1-pc$ and $pc$.
+It is negative. Also $1-c=s^2/(1+c)\le2s^2/3$ and
+$p(B+\sq C)>4/3$. Thus the normalized difference is nonpositive.
+The original product is at most $(1-p)(1-Bp)\le(1-p)(1-0.965p)$,
+as required in~\eqref{eq:mass}.

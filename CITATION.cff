@@ -1,33 +1,32 @@
 # yaml-language-server: $schema=https://citation-file-format.github.io/1.2.0/schema.json
 cff-version: 1.2.0
-message: Cite the manuscript for the mathematical results. Cite this software version for the Lean
-  proofs and computations. See NOTICE for attribution and license scope.
+message: Cite the manuscript for the mathematical results. Cite this software version for the Lean proofs
+  and computations. See NOTICE for attribution and license scope.
 title: The optimal infimum of a planar cosine sum (Lean sources and replication material)
 authors:
-  - family-names: Chen
-    given-names: Yanxi
+- family-names: Chen
+  given-names: Yanxi
 type: software
-version: 1.1.1
-date-released: '2026-12-18'
-abstract: A normalized finite sum of cosines on the plane with distinct unoriented unit frequencies
-  takes a value at most minus the square root of three divided by two. For each N at least three
-  the hexagonal triple realizes the sharp bound. Every optimizer attains its minimum. Nonnegative
-  shifts satisfy a sharp second-moment bound with factor 5/3 and a one-sided Fourier bound of 1/5
-  at unit mean square.
+version: 1.2.0
+date-released: '2026-12-21'
+abstract: A normalized finite sum of cosines on the plane with distinct unoriented unit frequencies takes
+  a value at most minus the square root of three divided by two. For each N at least three the hexagonal
+  triple realizes the sharp bound. Every optimizer attains its minimum. Nonnegative shifts satisfy a sharp
+  second-moment bound with factor 5/3 and a one-sided Fourier bound of 1/5 at unit mean square.
 keywords:
-  - monochromatic waves
-  - trigonometric sums
-  - Helmholtz equation
-  - hexagonal lattice
-  - Lean 4
+- monochromatic waves
+- trigonometric sums
+- Helmholtz equation
+- hexagonal lattice
+- Lean 4
 preferred-citation:
   type: unpublished
   title: The optimal infimum of a planar cosine sum
   authors:
-    - family-names: Chen
-      given-names: Yanxi
+  - family-names: Chen
+    given-names: Yanxi
   year: 2026
-  notes: Manuscript, 16 December 2026, revision 1.1.0. All rights reserved.
-  url: https://github.com/yxchen-leo/planar-cosine-sums/blob/v1.1.1/output/pdf/PlanarCosineSums.pdf
+  notes: Manuscript revised 21 December 2026, version 1.2.0. All rights reserved.
+  url: https://github.com/yxchen-leo/planar-cosine-sums/blob/v1.2.0/output/pdf/PlanarCosineSums.pdf
 license: Apache-2.0
 repository-code: https://github.com/yxchen-leo/planar-cosine-sums

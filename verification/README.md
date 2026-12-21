@@ -1,31 +1,23 @@
 # Verification record
 
-Revision 1.1.0 (manuscript) · Repository v1.1.1 · [Manifest and environment](manifest.json) · [SHA-256 inventory](SHA256SUMS)
+Version 1.2.0 · [Manifest](manifest.json) · [SHA-256 inventory](SHA256SUMS) · [How to reproduce the checks](../docs/reproducibility.md)
 
-The 18 December 2026 layout update preserves the manuscript version. The [paper log](paper.log) covers the new PDF and source archive. The Lean log covers the unchanged proof sources.
-
-| Check | Recorded result |
+| Check | Result |
 | --- | --- |
-| [Lean reconstruction](lean.log) | 19 project modules built from source with the pinned dependencies |
-| Axiom audit | 50 declarations using only `Classical.choice`, `Quot.sound` and `propext` |
-| Independent interface | 10 statements and their referenced definitions matched in `Lake.Check` |
-| Kernel | `leanchecker --from-export` accepted the solution with all audited declarations and their dependencies |
-| [Exact examples](computations.log) | All recorded values reproduced |
-| [Manuscript](paper.log) | Tectonic built the paper and its extracted archive. pdfLaTeX also compiled the archive. |
-| [Margins](../scripts/check_pdf.py) | All 10 pages passed the one-inch check, including running heads and page numbers. |
+| [Fresh build](lean.log) | 19 project modules and the supplementary PaperChecks module built from source with pinned dependencies |
+| Axiom audit | 323 declarations, with no axioms beyond `Classical.choice`, `Quot.sound` and `propext` |
+| Independent comparison | `Lake.Check` matched the 10 selected statements and their referenced definitions |
+| Kernel replay | `leanchecker --from-export` accepted the solution with all audited declarations and their dependencies |
+| [Exact computations](computations.log) | The independent programs checked all six coefficient floors, the short lattice vectors and the scalar estimates in Sections 2 to 7 |
+| [Manuscript](paper.log) | Tectonic compiled the manuscript from source and again from a fresh extraction |
+| [Margins](../scripts/check_pdf.py) | All 11 pages passed the one-inch check, including running heads and page numbers |
 
-The 10 `sorry` placeholders belong exclusively to the deliberately separate challenge module. The proof modules contain none. The recorded comparison used the public Lake libraries on Windows. The optional Linux command has its own CI output.
+The separate `Challenge.lean` file contains 10 deliberate placeholders. The solution imports none of them. The comparison used the public Lake libraries and Lean kernel on Windows. The optional Linux comparator has its own CI output. The [theorem map](../docs/theorem-map.md) describes the relation of the formal statements to the mathematics in the paper.
 
-An additional local check exported the same 50 declarations from a separate build. Both nanoda and leanchecker-paranoid returned exit code zero. The [manifest](manifest.json) records the export digest and the executable digests. These optional checks are separate from the required repository checks. They do not constitute external review.
+Run `python scripts/verify_release.py` to check the file inventory. The manifest covers the source files, PDF and logs. The checksum list also covers the manifest and excludes itself. Checksums establish file identity. They make no claim about mathematical novelty or peer review.
 
-The rational computation verifies the scalar comparisons, including Bernstein coefficients on 64 subintervals and a short lattice-vector enumeration. Lean proves the inequalities without consuming this Python output. The limits of the formalization are documented in the [theorem map](../docs/theorem-map.md). The logs describe local checks. No priority determination or external mathematical review is implied.
+## Two source archives
 
-Run `python scripts/verify_release.py` to verify the checkout. The manifest covers the material and logs. The checksum list additionally covers the manifest and excludes itself. A digest confirms consistency with this version. The [reproduction guide](../docs/reproducibility.md) explains how to rerun the checks.
+The release attachment `paper-source.zip` contains the TeX sources for the article. Its digest is `e5037d7d0c0f26af0b0ac3574c11d26233a35c7e658455def40f24db3f2e67b4`.
 
-The GitHub release attaches a TeX-only `paper-source.zip` for the manuscript. The larger bundle below also contains Lean and Python files, so its digest is different.
-
-The deterministic source bundle `PlanarCosineSums-arXiv.zip` has 49 entries. Recreate it with `python scripts/package_arxiv.py --test`. Its SHA-256 digest is
-
-```text
-af77f1817ae3ab3e6aa21b2179365a6544d5b23f355481a3007f127efdc26dde
-```
+Running `python scripts/package_arxiv.py --test` also includes the Lean library, verification scripts and programs for the examples. The resulting `PlanarCosineSums-arXiv.zip` has 51 files. Its SHA-256 is `a06facc489c3fcc03fb6422bd5bba3d1aca6b6104cbd4def2938acc3499795db`.

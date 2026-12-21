@@ -27,7 +27,7 @@ For work on a modified checkout, use `python scripts/verify_all.py --worktree`. 
 | Rebuild, compare and replay the Lean development | `python scripts/check_lean.py` |
 | Add the Linux Lake comparator command | `python scripts/check_lean.py --lake-comparator` |
 
-For a normal Lake build, run `lake build` in `lean/` after populating the cache. The [module list](../lean/README.md) records the build order. The stricter Python check compiles each project module from source into fresh temporary storage.
+For a normal Lake build, run `lake build` in `lean/` after populating the cache. The [module list](../lean/README.md) records the build order. The stricter Python check compiles each project module from source into fresh temporary storage. It also compiles [PaperChecks.lean](../scripts/PaperChecks.lean), which imports the finished solution. A plain Lake build does not compile this supplementary file.
 
 ### Lean environment and trust assumptions
 
@@ -36,8 +36,8 @@ The checker selects Lean 4.35.0 at the commit reported in [the log](../verificat
 The checker uses temporary space for object files, two exports and a small compiled comparison driver. Allow several gigabytes of free storage and sufficient memory to load Mathlib. To choose another drive, append `--temp-dir /path/to/scratch` to the Lean or complete command. It must be an existing directory that permits execution of the compiled helper.
 
 1. [check_lean.py](../scripts/check_lean.py) validates the import order and builds each project file with one Lean worker. It checks that both interface files list every comparator target in order and treats proof warnings as failures. Exactly 10 intentional placeholders in [Challenge.lean](../lean/Challenge.lean) are required. These are isolated from [Solution.lean](../lean/Solution.lean).
-2. [check_axioms.py](../scripts/check_axioms.py) runs `#print axioms` for each named result. Only `propext`, `Classical.choice` and `Quot.sound` are permitted.
-3. [check_comparator.py](../scripts/check_comparator.py) exports the independent question and answer environments. The solution export includes the other named theorems in [audit.json](../lean/audit.json) and their dependencies.
+2. [check_axioms.py](../scripts/check_axioms.py) runs `#print axioms` for all 323 named lemmas and theorems. The checker compares the source inventory with the two lists of additional declarations and the ten independent targets. Only `propext`, `Classical.choice` and `Quot.sound` are permitted.
+3. [check_comparator.py](../scripts/check_comparator.py) exports the independent question and answer environments. The solution export includes the other named theorems in [audit.json](../lean/audit.json) and [paper-audit.json](../scripts/paper-audit.json) and their dependencies. The supplemental export uses the environment of `PaperChecks`, which imports `Solution`. The ten compared types are unchanged.
 4. [CheckExports.lean](../scripts/CheckExports.lean) calls `Lake.Check.compareAt` and `Lake.Check.checkAxioms` from the pinned toolchain. It compares the target types and referenced definitions. Only the 10 theorem proofs may change at the interface. A separate check scans axioms used across the solution export.
 5. `leanchecker --from-export` replays the exported solution in an empty kernel environment. This covers the audited theorems and their transitive dependencies. Unrelated declarations in dependencies are outside that replay.
 

@@ -28,7 +28,10 @@ def verify(package: Path, work: Path, env: dict[str, str], tools: dict[str, Path
     spec = json.loads((package / "comparator.json").read_text("utf-8"))
     targets = spec["theorem_names"]
     challenge, solution = work / "Challenge.export", work / "Solution.export"
-    for name, out, supplement in (("Challenge", challenge, []), ("Solution", solution, other)):
+    # PaperChecks imports Solution and proves the additional statements in the article.
+    # Export the actual Solution declarations under their original names. The file
+    # containing the independently stated challenge is never imported by this chain.
+    for name, out, supplement in (("Challenge", challenge, []), ("PaperChecks", solution, other)):
         print(f"EXPORT {name} with dependencies", flush=True)
         with out.open("xb") as stream:
             proc = subprocess.run([tools["leanexport"], name, "--", *BUILTINS, *targets,

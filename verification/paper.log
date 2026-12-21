@@ -1,43 +1,21 @@
-PASS tectonic PlanarCosineSums.pdf (154704 bytes)
+PASS tectonic PlanarCosineSums.pdf (163947 bytes)
 No missing characters, overfull boxes or unresolved references in final log.
-PASS tectonic PlanarCosineSums.pdf (154704 bytes)
+PASS tectonic PlanarCosineSums.pdf (163947 bytes)
 No missing characters, overfull boxes or unresolved references in final log.
 PASS rebuilt the manuscript from a fresh ZIP extraction
-ZIP PlanarCosineSums-arXiv.zip 49 files SHA256 af77f1817ae3ab3e6aa21b2179365a6544d5b23f355481a3007f127efdc26dde
+ZIP PlanarCosineSums-arXiv.zip 51 files SHA256 a06facc489c3fcc03fb6422bd5bba3d1aca6b6104cbd4def2938acc3499795db
 
-Layout check on 18 December 2026
-PASS pdfLaTeX (TeX Live 2025) compiled the extracted ZIP in three passes.
-PASS Local arXiv TeX preflight identified a single main.tex and all 38 ancillary files.
-The local parser used Windows path normalization and two TeX Live search trees.
-PASS All 22 numbered labels and 5 bibliography keys match the previous edition.
-PASS Both PDF builds have embedded fonts, extractable text and the same 16 distinct external links.
-PASS The margin check rejected the earlier PDF on page 2.
-Published PDF SHA-256 54a4d65d126c8de7995ae598f2a7b55d73ea2984aee3fe9228589585589da84a
-
-Published PDF
-US Letter, 10 pages, 144 dpi. Ink margins in mm (left, right, top, bottom).
-01  31.22  31.04  49.57  26.46
-02  31.04  30.69  28.58  33.69
-03  31.04  30.69  28.58  38.81
-04  31.04  30.69  28.58  46.21
-05  31.04  30.69  28.58  43.04
-06  31.04  30.69  28.58  72.32
-07  31.22  30.69  28.58  38.28
-08  31.22  30.69  28.58  45.68
-09  31.04  30.69  28.58  57.33
-10  33.34  31.40  28.58  193.67
-All page margins passed, including the running heads and page numbers.
-
-Fresh pdfLaTeX build from the archive
-US Letter, 10 pages, 144 dpi. Ink margins in mm (left, right, top, bottom).
-01  31.22  31.04  49.57  26.46
-02  31.04  30.87  28.58  35.45
-03  31.04  30.87  28.58  38.81
-04  31.04  30.69  28.58  46.39
-05  31.04  30.87  28.58  44.63
-06  31.04  30.87  28.58  72.32
-07  31.22  30.87  28.58  38.45
-08  31.22  30.87  28.58  45.86
-09  31.04  30.87  28.58  57.33
-10  33.34  31.40  28.58  193.67
+Layout check using Poppler
+US Letter, 11 pages, 144 dpi. Ink margins in mm (left, right, top, bottom).
+01  31.22  30.87  49.57  26.46
+02  31.04  30.69  28.58  39.51
+03  31.04  30.69  28.58  39.69
+04  31.04  30.69  28.58  41.45
+05  31.04  30.69  28.58  46.39
+06  31.04  30.69  28.58  38.98
+07  31.22  30.69  28.58  33.51
+08  31.04  30.69  28.58  33.51
+09  31.04  30.69  28.58  43.74
+10  31.04  30.87  28.58  36.51
+11  31.22  31.22  28.58  176.74
 All page margins passed, including the running heads and page numbers.

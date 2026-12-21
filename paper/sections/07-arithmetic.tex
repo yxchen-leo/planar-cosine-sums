@@ -2,11 +2,19 @@
 All computations in this section reduce to rational arithmetic. They are small enough to reproduce with the accompanying file \texttt{polynomials.py}. The file \texttt{scalar\_checks.py} also checks the endpoint estimates in Sections~\ref{s:pair}--\ref{s:moment}.
 
 \subsection*{Positivity on a compact interval}
-For a polynomial $P$ of degree $d$, make the substitution $t=-1+7(j+z)/128$ for $j=0,\ldots,63$. These 64 intervals cover $[-1,5/2]$. If the transformed coefficients are $c_i$, let
+For a polynomial $P$ of degree $d$, write
+$P(-1+7(j+z)/128)=\sum_i c_{j,i}z^i$ for $j=0,\ldots,63$ and
+$0\le z\le1$. The 64 subintervals cover $[-1,5/2]$. Put
 \[
- B_k=\sum_{i=0}^k c_i\frac{\binom{k}{i}}{\binom{d}{i}}\qquad (0\le k\le d).
+ B_{j,k}=\sum_{i=0}^k c_{j,i}\frac{\binom{k}{i}}{\binom{d}{i}}\qquad(0\le k\le d).
 \]
-The binomial theorem gives $\sum_i c_i z^i=\sum_k B_k\binom{d}{k}z^k(1-z)^{d-k}$. On $[0,1]$ the basis functions are nonnegative and sum to one. The table reports the floor of $10^6$ times the least coefficient over all subintervals.
+The binomial theorem gives
+\[
+ \sum_i c_{j,i}z^i=\sum_k B_{j,k}\binom{d}{k}z^k(1-z)^{d-k}.
+\]
+The basis functions on the right are nonnegative on $[0,1]$ and sum
+to one. The table gives $\lfloor10^6\min_{j,k}B_{j,k}\rfloor$ for
+each polynomial.
 
 \begin{center}
 \renewcommand{\arraystretch}{1.32}
@@ -20,7 +28,10 @@ $A-Gh+tH$ & $6306$\\
 $9/4-11(1+t)/20-(5/2-t)q$ & $12687$\\ \bottomrule
 \end{tabular*}
 \end{center}
-The final row bounds $G$ after multiplication by $1+t$. Direct substitution also gives $-5/2<G'(5/2)<0$.
+Multiplying the fifth polynomial by $1+t\ge0$ gives the upper bound
+on $G$ in~\eqref{eq:defect}. Direct substitution in
+$G'(5/2)=-(7/2)q(5/2)$ gives $-5/2<G'(5/2)<0$, as used in the
+critical-point case of Section~\ref{s:grad}.
 
 \subsection*{The three-displacement comparison}
 For $T$ and $s_0$ of Section~\ref{s:pair}, set

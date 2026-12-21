@@ -1,5 +1,15 @@
 \section{One class of frequencies and its period lattice}\label{s:lattice}
-Group the lines by angle modulo $\pi/3$. Fix a class of mass $x^2=\sum_{\text{class}} a_i^2>0$. Insert missing lines with zero weight and orient the triple so $e_1+e_2+e_3=0$. Absorbing signs into phases, its contribution to $f$ is
+We now bound the contribution of one angular class to the moments.
+Averaging~\eqref{eq:defect} over the periods of that class will
+control its minimum. Applying the same average to a product at two
+points will also constrain its coefficients.
+
+Group the lines by angle modulo $\pi/3$ and discard classes of zero
+mass. Fix one of the remaining classes and write
+$x=(\sum_{\text{class}}a_i^2)^{1/2}>0$. Complete the class to three
+lines by inserting zero coefficients as needed. Orient them so that
+$e_1+e_2+e_3=0$. With signs absorbed into the phases and the three
+absolute weights multiplied by $\sq/x$, the contribution to $f$ is
 \[
  g(z)=\frac{2x}{3}\sum_{j=1}^3 b_j\cos(e_j\cdot z+\eta_j),
  \qquad b_j\ge0,\qquad \sum_{j=1}^3 b_j^2=3.
@@ -29,7 +39,11 @@ For these three differences, possible endpoint pairs are $(-e_2,e_3)$, $(e_1,e_2
 \end{figure}
 
 \subsection*{What the average preserves}
-The exterior sum $f-g$ and its gradient have mean zero. In their squared norms only opposite frequencies survive, giving $V$ in each case because all directions have norm one. Averaging \eqref{eq:defect} therefore yields
+Under this lattice average the exterior sum $f-g$ and its gradient
+have mean zero. In their squared norms only opposite frequencies
+survive. Their means are therefore both $V$, since every direction
+has norm one. Averaging \eqref{eq:defect} at the translates of $z$
+gives
 \[
  V+\abs{\grad g(z)}^2\le\tfrac94(1+g(z))-\tfrac{11}{20}\big((1+g(z))^2+V\big).
 \]

@@ -1,5 +1,12 @@
 # Version history
 
+## Repository release v1.2.0 · 21 December 2026
+
+- State the comparison with the hexagon for every permitted number of directions. Explain how it strengthens the merged infimum statement and why attaining the sharp value matters.
+- Omit zero-mass classes before normalizing their weights. Separate the two averaging arguments, the contradiction hypothesis in Section 5 and the endpoint estimates in Section 6.
+- Keep the 19 project modules and the 10 [Palomar v2](https://palomar-registry.org/entry?id=PALOMAR-2026-12-19-000034&version=2) targets unchanged. Add 28 lemmas in [PaperChecks.lean](scripts/PaperChecks.lean) and extend the local audit from 50 to 323 named results. This includes all 285 named lemmas and theorems supporting the interface, even when the main proof does not need them.
+- Verify the six Bernstein coefficient floors by a second method. Include the supplementary checks in the source archive. Give direct links to the [proof declarations](docs/theorem-map.md) and distinguish the registered statements from further checks.
+
 ## Repository release v1.1.1 · 18 December 2026
 
 Give the directions, phases and weights of the extremizing wave and link the citation files to the revised PDF. The manuscript and proof sources are unchanged from the 18 December layout update.
